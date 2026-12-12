@@ -14,11 +14,12 @@ bot.on('message', (msg) => {
       const customer = data.customer;
       
       let itemsList = '';
-      let totalBYN = 0;
+      let total = 0;
+      const currency = data.currency || 'BYN';
 
       data.items.forEach((item, index) => {
-        itemsList += `${index + 1}. ${item.name} (Размер: ${item.size}) — ${item.price} BYN\n`;
-        totalBYN += item.price;
+        itemsList += `${index + 1}. ${item.name} (Размер: ${item.size}) — ${item.price} ${currency}\n`;
+        total += Number(item.price) || 0;
       });
 
       const messageText = `
@@ -38,7 +39,7 @@ bot.on('message', (msg) => {
 📦 **Товары:**
 ${itemsList}
 💰 **Валюта заказа:** ${data.currency}
-💵 **Итого:** ~${data.currency === 'BYN' ? totalBYN + ' BYN' : Math.round(totalBYN * 29.5) + ' RUB'}
+💵 **Итого:** ~${total} ${currency}
       `;
 
       // Отправка уведомления администратору
