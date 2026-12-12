@@ -502,6 +502,38 @@
       <button class="close-btn" type="button" aria-label="Закрыть" onclick="closeModal('size-guide-modal')">&times;</button>
       <h2 style="font-size:1.1rem; margin-bottom:8px;">ГИД ПО РАЗМЕРУ</h2>
       <p style="font-size:0.75rem; color:var(--dim-text); margin-bottom:14px;">ХУДИ «ГРЯЗЬ+» · ЗАМЕРЫ В СМ</p>
+      <div style="width:100%; margin:0 auto 16px; border:1px solid #444; background:#050505; padding:8px;">
+        <svg viewBox="0 0 360 330" role="img" aria-label="Схема замеров худи: A — высота, B — ширина по поясу, C — длина рукава" style="display:block;width:100%;height:auto;">
+          <g fill="none" stroke="#eeeeee" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+            <!-- Капюшон -->
+            <path d="M137 76 Q139 25 180 19 Q221 25 223 76 L208 103 Q180 117 152 103 Z"/>
+            <!-- Корпус и плечи -->
+            <path d="M137 76 L111 91 L79 115 L57 221 L79 232 L98 166 L103 267 Q180 280 257 267 L262 166 L281 232 L303 221 L281 115 L249 91 L223 76"/>
+            <!-- Рукава и манжеты -->
+            <path d="M57 221 L47 267 L72 275 L98 166 M303 221 L313 267 L288 275 L262 166"/>
+            <!-- Нижний пояс -->
+            <path d="M103 267 Q180 280 257 267 L255 287 Q180 300 105 287 Z"/>
+            <!-- Карман -->
+            <path d="M132 190 L228 190 L235 239 L125 239 Z" opacity=".65"/>
+          </g>
+          <g fill="none" stroke="#ed171f" stroke-width="3">
+            <!-- A: высота изделия -->
+            <path d="M180 83 L180 289"/>
+            <!-- B: ширина нижнего пояса -->
+            <path d="M105 277 L255 277"/>
+            <!-- C: длина рукава -->
+            <path d="M225 91 L307 263"/>
+          </g>
+          <g fill="#ed171f" font-family="monospace" font-size="21" font-weight="bold">
+            <text x="188" y="185">A</text>
+            <text x="82" y="281">B</text>
+            <text x="226" y="80">C</text>
+          </g>
+          <g fill="#888" font-family="monospace" font-size="9">
+            <text x="180" y="319" text-anchor="middle">СХЕМА ЗАМЕРОВ · ВИД СПЕРЕДИ</text>
+          </g>
+        </svg>
+      </div>
       <div style="overflow-x:auto;">
         <table style="width:100%; border-collapse:collapse; text-align:center; font-size:0.9rem;">
           <thead><tr><th style="padding:10px; border:1px solid #555;"></th><th style="padding:10px; border:1px solid #555;">M</th><th style="padding:10px; border:1px solid #555;">L</th><th style="padding:10px; border:1px solid #555;">XL</th></tr></thead>
