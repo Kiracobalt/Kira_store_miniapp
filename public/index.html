@@ -905,6 +905,183 @@
       body.shop-open .win-footer-btn { font-size:10px !important; }
     }
 
+
+    /* DARK FRUTIGER AERO / WINDOWS 7 */
+    :root {
+      --bg-color:#080d15;
+      --card-bg:rgba(19,29,43,.86);
+      --window-border:rgba(153,205,255,.32);
+      --text-color:#eaf5ff;
+      --dim-text:#9fb5c9;
+      --accent:#4ba9e8;
+    }
+    html,body { min-height:100%; background:#080d15 !important; color:#eaf5ff !important; }
+    body,body.shop-open,body.about-open {
+      font-family:"Segoe UI",Tahoma,Arial,sans-serif !important;
+      color:#eaf5ff !important;
+      background:
+        radial-gradient(ellipse at 50% -10%,rgba(49,117,166,.25),transparent 55%),
+        linear-gradient(145deg,#111c2a 0%,#080d15 62%,#101a27 100%) !important;
+      padding-bottom:0 !important;
+    }
+    body:not(.shop-open):not(.about-open) { overflow:hidden !important; height:100svh !important; }
+    .landing-screen {
+      position:fixed !important; inset:0 !important; z-index:20 !important;
+      width:100%; height:100svh !important; min-height:100svh !important;
+      overflow:hidden !important; box-sizing:border-box !important;
+      padding:clamp(22px,6vw,80px) !important;
+      display:flex !important; align-items:center !important; justify-content:center !important;
+      gap:clamp(34px,7vh,76px) !important;
+      background:
+        radial-gradient(ellipse at 50% 35%,rgba(77,157,213,.2),transparent 48%),
+        linear-gradient(135deg,rgba(8,15,25,.86),rgba(8,13,22,.95)),
+        url("fon.png") center/cover no-repeat,#09111c !important;
+    }
+    .landing-topline {
+      width:auto !important; padding:22px 30px !important;
+      background:linear-gradient(135deg,rgba(213,239,255,.17),rgba(40,79,111,.12)) !important;
+      border:1px solid rgba(194,226,255,.3) !important;
+      border-radius:18px !important;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 45px rgba(0,0,0,.42),0 0 28px rgba(72,166,232,.12) !important;
+      backdrop-filter:blur(18px) saturate(145%) !important;
+      -webkit-backdrop-filter:blur(18px) saturate(145%) !important;
+    }
+    .landing-brand.landing-logo-only { background:transparent !important; padding:0 !important; }
+    .landing-logo-only img { width:clamp(110px,16vw,180px) !important; max-height:130px !important; filter:drop-shadow(0 2px 12px rgba(255,255,255,.2)) !important; }
+    .landing-nav {
+      position:static !important; inset:auto !important; transform:none !important;
+      width:min(440px,88vw) !important; display:grid !important;
+      grid-template-columns:1fr 1fr !important; gap:14px !important;
+      margin:0 !important; padding:16px !important;
+      background:linear-gradient(135deg,rgba(204,231,255,.16),rgba(32,64,92,.18)) !important;
+      border:1px solid rgba(180,220,255,.28) !important; border-radius:18px !important;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 14px 40px rgba(0,0,0,.38) !important;
+      backdrop-filter:blur(20px) saturate(150%) !important;
+      -webkit-backdrop-filter:blur(20px) saturate(150%) !important;
+    }
+    .landing-nav:before { display:none !important; content:none !important; }
+    .landing-nav button {
+      margin:0 !important; padding:18px 12px !important;
+      color:#edf8ff !important;
+      background:linear-gradient(180deg,rgba(200,232,255,.23),rgba(54,103,145,.17) 48%,rgba(10,23,37,.55)) !important;
+      border:1px solid rgba(190,226,255,.4) !important; border-radius:10px !important;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.48),inset 0 -1px 0 rgba(0,0,0,.5),0 5px 16px rgba(0,0,0,.28) !important;
+      font:600 15px "Segoe UI",Tahoma,sans-serif !important; letter-spacing:.16em !important;
+      text-shadow:0 1px 4px #000 !important;
+    }
+    .landing-nav button:hover { color:#fff !important; background:linear-gradient(180deg,rgba(104,190,255,.46),rgba(25,92,145,.42)) !important; box-shadow:0 0 22px rgba(70,170,235,.35),inset 0 1px 0 rgba(255,255,255,.65) !important; }
+    .landing-nav button:active { transform:translateY(1px) !important; }
+
+    body.shop-open { overflow-x:hidden !important; }
+    body.shop-open header {
+      background:linear-gradient(180deg,rgba(52,79,105,.9),rgba(13,23,36,.94)) !important;
+      border:1px solid rgba(154,203,242,.38) !important; border-radius:0 0 14px 14px !important;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 8px 26px rgba(0,0,0,.4) !important;
+      backdrop-filter:blur(18px) !important; -webkit-backdrop-filter:blur(18px) !important;
+    }
+    body.shop-open header .nav-link {
+      color:#eaf6ff !important; background:linear-gradient(180deg,rgba(201,232,255,.22),rgba(31,59,83,.42)) !important;
+      border:1px solid rgba(180,220,255,.38) !important; border-radius:8px !important;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.36),0 3px 8px rgba(0,0,0,.25) !important;
+      font:600 11px "Segoe UI",sans-serif !important; text-shadow:0 1px 3px #000 !important;
+    }
+    body.shop-open header .central-logo { border:1px solid rgba(193,226,255,.45) !important; box-shadow:0 0 16px rgba(71,167,226,.24) !important; }
+    body.shop-open header .catalog-menu {
+      background:rgba(12,23,36,.96) !important; border:1px solid rgba(160,207,245,.3) !important;
+      border-radius:0 0 12px 12px !important; box-shadow:0 12px 26px rgba(0,0,0,.45) !important;
+      backdrop-filter:blur(18px) !important;
+    }
+    body.shop-open .catalog-category,body.shop-open .currency-switch,body.shop-open .currency-btn {
+      color:#eaf6ff !important; background:linear-gradient(180deg,rgba(175,218,250,.17),rgba(24,46,68,.55)) !important;
+      border:1px solid rgba(164,210,247,.28) !important; border-radius:7px !important;
+      font:600 11px "Segoe UI",sans-serif !important;
+    }
+    body.shop-open .catalog-category:hover,body.shop-open .currency-btn.active {
+      background:linear-gradient(180deg,rgba(91,177,235,.6),rgba(23,87,137,.7)) !important; color:#fff !important;
+    }
+    body.shop-open .currency-bar { padding:13px 14px 4px !important; }
+    body.shop-open .grid { background:transparent !important; gap:15px !important; padding:14px !important; }
+    body.shop-open .win-window {
+      color:#eaf6ff !important; background:linear-gradient(145deg,rgba(37,54,73,.92),rgba(12,21,33,.96)) !important;
+      border:1px solid rgba(163,210,248,.32) !important; border-radius:12px !important;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 8px 24px rgba(0,0,0,.34) !important;
+      overflow:hidden !important;
+    }
+    body.shop-open .win-titlebar {
+      color:#f0f8ff !important;
+      background:linear-gradient(180deg,rgba(128,190,231,.42),rgba(32,73,106,.55)) !important;
+      border-bottom:1px solid rgba(185,222,250,.25) !important; border-radius:0 !important;
+      padding:8px 10px !important; font:600 11px "Segoe UI",sans-serif !important;
+      text-shadow:0 1px 3px #000 !important;
+    }
+    body.shop-open .win-body,body.shop-open .win-body img { background:rgba(7,14,23,.82) !important; }
+    body.shop-open .win-body img { object-fit:contain !important; }
+    body.shop-open .win-footer-btn {
+      color:#eaf6ff !important; background:linear-gradient(180deg,rgba(128,190,231,.23),rgba(23,49,72,.72)) !important;
+      border:1px solid rgba(170,215,248,.32) !important; border-radius:7px !important;
+      font:600 11px "Segoe UI",sans-serif !important;
+    }
+    body.shop-open .marquee-container {
+      color:#dceeff !important; background:linear-gradient(90deg,rgba(20,54,80,.92),rgba(12,24,39,.94)) !important;
+      border-top:1px solid rgba(151,204,245,.28) !important; border-bottom:1px solid rgba(151,204,245,.28) !important;
+    }
+    body.shop-open .footer-info {
+      color:#c5d9ea !important; background:linear-gradient(145deg,rgba(37,54,73,.85),rgba(12,21,33,.92)) !important;
+      border:1px solid rgba(163,210,248,.28) !important; border-radius:12px !important;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.12) !important;
+    }
+    body.shop-open .modal { background:rgba(1,7,14,.78) !important; backdrop-filter:blur(9px) !important; }
+    body.shop-open .modal-content {
+      color:#eaf6ff !important; background:linear-gradient(145deg,rgba(38,59,80,.98),rgba(10,19,31,.99)) !important;
+      border:1px solid rgba(177,220,250,.4) !important; border-radius:14px !important;
+      box-shadow:0 18px 55px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.2) !important;
+    }
+    body.shop-open .modal-content input,body.shop-open .modal-content select,body.shop-open .modal-content textarea {
+      color:#f2f8ff !important; background:rgba(4,12,22,.8) !important;
+      border:1px solid rgba(160,205,245,.4) !important; border-radius:6px !important;
+    }
+    body.shop-open .modal-content button,body.shop-open .close-btn {
+      color:#eff8ff !important; background:linear-gradient(180deg,rgba(135,194,235,.32),rgba(22,55,83,.72)) !important;
+      border:1px solid rgba(181,222,250,.4) !important; border-radius:7px !important;
+    }
+
+    /* ABOUT is its own full-screen page, not a scroll destination */
+    .about-screen { display:none; }
+    body.about-open .landing-screen,body.about-open header,body.about-open .currency-bar,
+    body.about-open #product-grid,body.about-open .marquee-container,body.about-open .footer-info { display:none !important; }
+    body.about-open { overflow:hidden !important; height:100svh !important; }
+    body.about-open .about-screen {
+      position:fixed; inset:0; z-index:30; display:flex; align-items:center; justify-content:center;
+      padding:22px; box-sizing:border-box; overflow:auto;
+      background:radial-gradient(ellipse at 50% 20%,rgba(67,139,190,.22),transparent 55%),linear-gradient(145deg,#111e2c,#070c13);
+    }
+    .aero-window {
+      width:min(680px,94vw); overflow:hidden; border:1px solid rgba(183,222,250,.4); border-radius:14px;
+      background:linear-gradient(145deg,rgba(33,53,73,.96),rgba(9,17,28,.98));
+      box-shadow:0 20px 70px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.2);
+      backdrop-filter:blur(20px);
+    }
+    .aero-titlebar {
+      display:flex; align-items:center; justify-content:space-between; padding:10px 14px;
+      color:#f3faff; background:linear-gradient(180deg,rgba(143,203,242,.48),rgba(33,80,117,.62));
+      border-bottom:1px solid rgba(202,232,255,.3); font:600 12px "Segoe UI",sans-serif;
+      text-shadow:0 1px 3px #000;
+    }
+    .aero-titlebar button,.aero-content button {
+      color:#f2f9ff; background:linear-gradient(180deg,rgba(155,211,247,.3),rgba(26,68,101,.7));
+      border:1px solid rgba(193,226,250,.4); border-radius:6px; padding:7px 13px;
+    }
+    .aero-content { padding:clamp(22px,5vw,42px); color:#e0edf8; font:15px/1.7 "Segoe UI",sans-serif; }
+    .aero-content img { width:76px; height:76px; object-fit:contain; float:right; margin:0 0 20px 20px; }
+    .aero-content h1 { font-size:clamp(20px,4vw,30px); letter-spacing:.08em; color:#fff; }
+    .aero-content p { color:#bfd2e3; }
+    @media(max-width:760px) {
+      .landing-screen { gap:38px !important; }
+      .landing-topline { padding:18px 24px !important; }
+      .landing-nav { width:min(420px,92vw) !important; }
+      body.shop-open .grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:10px !important; }
+    }
+
   </style>
 </head>
 <body>
@@ -918,8 +1095,23 @@
     </div>
     <nav class="landing-nav" aria-label="Main navigation">
       <button onclick="enterShop()">SHOP</button>
-      <button onclick="enterShop(); setTimeout(() => document.getElementById('brand-about').scrollIntoView({behavior:'smooth'}), 120)">ABOUT</button>
+      <button onclick="showAbout()">ABOUT</button>
     </nav>
+  </section>
+
+  <section class="about-screen" id="about-screen">
+    <div class="aero-window">
+      <div class="aero-titlebar">
+        <span>KIRA / ABOUT</span>
+        <button onclick="backToLanding()" aria-label="Close">×</button>
+      </div>
+      <div class="aero-content">
+        <img src="logo.png" alt="Kira logo">
+        <h1>ABOUT THE PROJECT</h1>
+        <p>Kira Kalcheuski — Независимый арт проект созданный в 2023 году в Могилёве, Республика Беларусь. Находясь на границе стритвира и высокой моды, я создаю вещи, вдохновлённые психологией и внутренними переживаниями человека, старым интернетом, постсоветской тоской и самоиронией.</p>
+        <button onclick="backToLanding()">← BACK</button>
+      </div>
+    </div>
   </section>
 
   <!-- Шапка -->
@@ -1213,6 +1405,17 @@
         sizes: ["ONE SIZE"]
       }
     ];
+
+    function showAbout() {
+      document.body.classList.add('about-open');
+      document.body.classList.remove('shop-open');
+      window.scrollTo({top:0,behavior:'instant'});
+    }
+
+    function backToLanding() {
+      document.body.classList.remove('about-open','shop-open');
+      window.scrollTo({top:0,behavior:'instant'});
+    }
 
     function enterShop() {
       document.body.classList.add('shop-open');
