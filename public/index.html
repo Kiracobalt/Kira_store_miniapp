@@ -500,7 +500,7 @@
       background:
         linear-gradient(90deg, rgba(0,0,0,.62), rgba(0,0,0,.18)),
         linear-gradient(0deg, rgba(0,0,0,.56), transparent 55%),
-        url("fon") center center / cover no-repeat,
+        url("фон.png") center center / cover no-repeat,
         #555;
     }
     .landing-topline { display:flex; justify-content:space-between; align-items:flex-start; gap:20px; }
@@ -621,6 +621,47 @@
       .landing-nav button { font-size:1.35rem; }
     }
 
+
+    /* Restore original brand mark in the centered shop header */
+    .central-logo {
+      width:65px !important;
+      height:65px !important;
+      border-radius:50% !important;
+      overflow:hidden !important;
+      display:flex !important;
+      align-items:center !important;
+      justify-content:center !important;
+      background:transparent !important;
+    }
+    .central-logo:after { content:none !important; display:none !important; }
+    .central-logo img {
+      display:block !important;
+      width:100% !important;
+      height:100% !important;
+      object-fit:contain !important;
+    }
+    .landing-topline { justify-content:center !important; }
+    .landing-brand.landing-logo-only {
+      width:auto !important;
+      max-width:190px;
+      padding:0 !important;
+      background:transparent !important;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+    }
+    .landing-logo-only img {
+      display:block;
+      width:clamp(100px,14vw,170px);
+      max-height:110px;
+      object-fit:contain;
+    }
+    .landing-wordmark,.landing-subline,.landing-code { display:none !important; }
+    @media (max-width:760px) {
+      .central-logo { width:52px !important; height:52px !important; }
+      .landing-logo-only img { width:105px; max-height:80px; }
+    }
+
   </style>
 </head>
 <body>
@@ -628,11 +669,9 @@
   <!-- Главная-заставка в духе независимого fashion-проекта -->
   <section class="landing-screen" id="landing-screen">
     <div class="landing-topline">
-      <div class="landing-brand">
-        <div class="landing-wordmark">KIRA KALCHEUSKI<span class="brand-mark">✳</span></div>
-        <div class="landing-subline"><span>INDEPENDENT CLOTHING PROJECT</span><span>EST. 2023 / MINSK</span></div>
+      <div class="landing-brand landing-logo-only">
+        <img src="logo.png" alt="Kira Kalcheuski logo">
       </div>
-      <div class="landing-code" aria-label="Kira Kalcheuski mark">K<br>K</div>
     </div>
     <nav class="landing-nav" aria-label="Main navigation">
       <button onclick="enterShop()">SHOP</button>
