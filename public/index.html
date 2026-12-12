@@ -500,7 +500,7 @@
       background:
         linear-gradient(90deg, rgba(0,0,0,.62), rgba(0,0,0,.18)),
         linear-gradient(0deg, rgba(0,0,0,.56), transparent 55%),
-        url("wll.png") center / cover no-repeat,
+        url("fon") center center / cover no-repeat,
         #555;
     }
     .landing-topline { display:flex; justify-content:space-between; align-items:flex-start; gap:20px; }
@@ -573,6 +573,54 @@
       .win-body img { aspect-ratio:.82 / 1; }
     }
 
+
+    /* KIRA dark editorial direction */
+    body, body.shop-open { background:#080808 !important; background-image:none !important; color:#f2f2f2 !important; }
+    .landing-screen {
+      background:
+        linear-gradient(90deg, rgba(0,0,0,.58), rgba(0,0,0,.16)),
+        linear-gradient(0deg, rgba(0,0,0,.28), transparent 50%),
+        url("fon") center center / cover no-repeat,
+        #171717;
+    }
+    .landing-nav {
+      position:absolute; inset:50% auto auto 50%; transform:translate(-50%,-50%);
+      width:min(620px,80vw); display:flex; justify-content:center;
+      gap:clamp(28px,8vw,110px); margin:0;
+    }
+    .landing-nav button {
+      background:transparent; border:0; border-bottom:1px solid rgba(255,255,255,.7);
+      color:#fff; padding:8px 2px 10px;
+      font:600 clamp(1.25rem,3vw,2.4rem)/1 Arial,sans-serif;
+      letter-spacing:.04em; cursor:pointer; transition:opacity .2s ease;
+    }
+    .landing-nav button:hover { background:transparent; color:#fff; opacity:.58; }
+    .landing-bottom,.landing-coordinate { display:none !important; }
+    body.shop-open header {
+      background:#080808 !important; color:#f4f4f4 !important;
+      border-bottom:1px solid #292929 !important;
+    }
+    body.shop-open .central-logo:after { color:#f4f4f4 !important; }
+    body.shop-open .nav-link { color:#f4f4f4 !important; }
+    body.shop-open .catalog-menu { background:#080808 !important; border:1px solid #292929 !important; border-top:0 !important; }
+    body.shop-open .catalog-category { background:#111 !important; color:#f4f4f4 !important; border:1px solid #333 !important; }
+    body.shop-open .catalog-category:hover { background:#eee !important; color:#080808 !important; }
+    body.shop-open .currency-bar { background:#080808 !important; }
+    body.shop-open .currency-switch { background:#111 !important; border:1px solid #333 !important; }
+    body.shop-open .currency-btn { color:#aaa !important; }
+    body.shop-open .currency-btn.active { background:#eee !important; color:#080808 !important; }
+    body.shop-open .grid { background:#080808 !important; }
+    body.shop-open .win-window { background:#080808 !important; color:#f4f4f4 !important; }
+    body.shop-open .win-body img { background:#141414 !important; }
+    body.shop-open .win-footer-btn { background:#080808 !important; color:#f4f4f4 !important; }
+    body.shop-open .win-footer-btn:hover { background:#080808 !important; color:#aaa !important; }
+    body.shop-open .marquee-container { background:#f2f2f2 !important; color:#080808 !important; }
+    body.shop-open .footer-info { background:#080808 !important; color:#aaa !important; }
+    @media (max-width:760px) {
+      .landing-nav { width:82vw; gap:clamp(28px,12vw,70px); }
+      .landing-nav button { font-size:1.35rem; }
+    }
+
   </style>
 </head>
 <body>
@@ -587,16 +635,9 @@
       <div class="landing-code" aria-label="Kira Kalcheuski mark">K<br>K</div>
     </div>
     <nav class="landing-nav" aria-label="Main navigation">
-      <button onclick="enterShop()">[ SHOP ]</button>
-      <button onclick="enterShop(); openCatalog()">[ COLLECTIONS ]</button>
-      <button onclick="document.getElementById('brand-about').scrollIntoView({behavior:'smooth'})">[ ABOUT ]</button>
-      <button onclick="document.getElementById('brand-about').scrollIntoView({behavior:'smooth'})">[ PROJECT ]</button>
+      <button onclick="enterShop()">SHOP</button>
+      <button onclick="enterShop(); setTimeout(() => document.getElementById('brand-about').scrollIntoView({behavior:'smooth'}), 120)">ABOUT</button>
     </nav>
-    <div class="landing-bottom">
-      <div class="landing-symbols">✳　K/K　✳　MIN / 2026　✳　INDEPENDENT PROJECT</div>
-      <p>Одежда как продолжение внутреннего состояния.<br>ХАРДКОРНЫЙ ЭГОИЗМ / МИНСК / 2026</p>
-    </div>
-    <div class="landing-coordinate">00:00:00<br><small>X: 0.000000<br>Y: 0.000000</small></div>
   </section>
 
   <!-- Шапка -->
