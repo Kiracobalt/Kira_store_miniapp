@@ -83,40 +83,6 @@
       text-decoration: underline;
     }
 
-    /* Выпадающее меню каталога */
-    .catalog-menu {
-      display: none;
-      position: absolute;
-      top: 100%;
-      left: 0;
-      width: 100%;
-      padding: 10px 12px 12px;
-      background: #0a0a0a;
-      border-bottom: 2px solid var(--window-border);
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .catalog-menu.active {
-      display: grid;
-    }
-
-    .catalog-category {
-      padding: 13px 10px;
-      border: 1px solid var(--window-border);
-      background: #151515;
-      color: #fff;
-      font: inherit;
-      font-size: 0.8rem;
-      text-align: left;
-      text-transform: uppercase;
-      cursor: pointer;
-    }
-
-    .catalog-category:hover {
-      background: #292929;
-    }
-
     /* Белый логотип по центру */
     .central-logo {
       width: 65px;
@@ -473,658 +439,17 @@
       color: var(--dim-text);
       line-height: 1.5;
     }
-
-    /* CASPERRO VISTA-inspired editorial storefront */
-    body {
-      background: #fff !important;
-      background-image: none !important;
-      color: #080808 !important;
-      padding-bottom: 0;
-      font-family: Arial, Helvetica, sans-serif;
-    }
-    body:not(.shop-open) header,
-    body:not(.shop-open) .currency-bar,
-    body:not(.shop-open) #product-grid,
-    body:not(.shop-open) .marquee-container,
-    body:not(.shop-open) .footer-info { display: none !important; }
-
-    .landing-screen {
-      min-height: 100svh;
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: clamp(18px, 4vw, 58px);
-      color: #fff;
-      background:
-        linear-gradient(90deg, rgba(0,0,0,.62), rgba(0,0,0,.18)),
-        linear-gradient(0deg, rgba(0,0,0,.56), transparent 55%),
-        url("fon.png") center center / cover no-repeat,
-        #555;
-    }
-    .landing-topline { display:flex; justify-content:space-between; align-items:flex-start; gap:20px; }
-    .landing-brand { background:#050505; padding:14px 20px 12px; width:min(760px, calc(100% - 76px)); }
-    .landing-wordmark { font-family:Arial,Helvetica,sans-serif; font-weight:900; font-size:clamp(2rem,7.2vw,6.4rem); line-height:.92; letter-spacing:-.065em; white-space:nowrap; }
-    .brand-mark { font-size:.32em; vertical-align:top; margin-left:7px; letter-spacing:0; }
-    .landing-subline { display:flex; justify-content:space-between; gap:12px; margin-top:12px; font:500 clamp(.55rem,1.15vw,.9rem) Arial,sans-serif; }
-    .landing-code { width:68px; height:68px; flex:none; background:#fff; color:#000; display:grid; place-content:center; text-align:center; font-weight:900; line-height:.9; font-size:21px; transform:rotate(3deg); }
-    .landing-nav { display:grid; grid-template-columns:repeat(4,1fr); gap:clamp(8px,2vw,30px); align-items:center; margin:4vh 0; }
-    .landing-nav button { justify-self:center; border:0; background:#050505; color:#fff; padding:9px 14px; font:500 clamp(1rem,2.4vw,2rem) Arial,sans-serif; cursor:pointer; letter-spacing:-.04em; }
-    .landing-nav button:hover { background:#fff; color:#000; }
-    .landing-bottom { max-width:540px; font:11px/1.35 Arial,sans-serif; text-transform:uppercase; }
-    .landing-symbols { font-size:clamp(.65rem,1.2vw,.9rem); margin-bottom:13px; letter-spacing:.08em; }
-    .landing-bottom p { max-width:480px; }
-    .landing-coordinate { position:absolute; right:clamp(18px,4vw,58px); bottom:clamp(18px,4vw,58px); background:#050505; padding:12px 17px; font:bold clamp(1.35rem,3vw,2.8rem)/1 Arial,sans-serif; }
-    .landing-coordinate small { display:block; font-size:.42em; line-height:1.15; margin-top:7px; }
-
-    body.shop-open { background:#fff !important; color:#080808 !important; }
-    body.shop-open .landing-screen { display:none; }
-    header {
-      display:grid;
-      grid-template-columns:minmax(170px,1.2fr) minmax(0,2fr) minmax(110px,1fr);
-      gap:18px;
-      align-items:center;
-      padding:18px clamp(16px,3vw,48px);
-      border:0;
-      border-bottom:1px solid #e8e8e8;
-      background:#fff;
-      position:sticky;
-      top:0;
-      z-index:100;
-    }
-    .central-logo { width:auto; height:auto; border-radius:0; overflow:visible; justify-content:flex-start; background:transparent; }
-    .central-logo:after { content:"KIRA KALCHEUSKI"; display:block; font:900 clamp(1.1rem,2.5vw,2rem)/1 Arial,sans-serif; letter-spacing:-.06em; white-space:nowrap; color:#050505; }
-    .central-logo img { display:none; }
-    .nav-link { color:#080808; font:600 .78rem Arial,sans-serif; letter-spacing:0; }
-    header .nav-link:first-child { justify-self:center; grid-column:2; grid-row:1; text-align:center; }
-    header .nav-link:last-child { justify-self:end; grid-column:3; grid-row:1; text-align:right; }
-    .catalog-menu { background:#fff; border:1px solid #ddd; border-top:0; padding:12px clamp(16px,3vw,48px); grid-template-columns:repeat(2,minmax(120px,180px)); }
-    .catalog-category { background:#fff; color:#111; border:1px solid #ddd; font:600 .78rem Arial,sans-serif; }
-    .catalog-category:hover { background:#111; color:#fff; }
-    .currency-bar { padding:12px clamp(16px,3vw,48px) 0; }
-    .currency-switch { border:1px solid #ddd; background:#fff; }
-    .currency-btn { color:#777; font:600 .72rem Arial,sans-serif; }
-    .currency-btn.active { background:#080808; color:#fff; }
-    .grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(12px,2vw,34px); padding:22px clamp(16px,3vw,48px) 50px; }
-    .win-window { background:#fff; border:0; border-radius:0; margin:0; overflow:visible; }
-    .win-titlebar { display:none; }
-    .win-body img { aspect-ratio: .88 / 1; object-fit:contain; background:#f7f7f7; }
-    .win-footer-btn { background:#fff; color:#080808; border:0; padding:13px 0 5px; text-align:left; font:600 .9rem Arial,sans-serif; }
-    .win-footer-btn:hover { background:#fff; text-decoration:underline; }
-    .marquee-container { background:#080808; color:#fff; border:0; margin-top:0; padding:12px 0; }
-    .footer-info { background:#fff; color:#555; padding:30px clamp(16px,3vw,48px); max-width:900px; font: .78rem/1.6 Arial,sans-serif; }
-    @media (max-width:760px) {
-      .landing-screen { min-height:100svh; padding:16px; }
-      .landing-brand { padding:12px; width:calc(100% - 58px); }
-      .landing-wordmark { font-size:clamp(1.65rem,8vw,3rem); }
-      .landing-subline { font-size:.52rem; }
-      .landing-code { width:48px; height:48px; font-size:16px; }
-      .landing-nav { grid-template-columns:repeat(2,1fr); gap:18px 8px; margin:8vh 0; }
-      .landing-nav button { font-size:1.1rem; }
-      .landing-bottom { max-width:65%; }
-      .landing-coordinate { right:16px; bottom:16px; font-size:1.2rem; padding:9px 11px; }
-      header { grid-template-columns:minmax(0,1fr) auto; gap:8px; padding:14px 12px; }
-      .central-logo { grid-column:1; grid-row:1; }
-      .central-logo:after { font-size:1.1rem; }
-      header .nav-link:first-child { grid-column:2; grid-row:1; justify-self:end; }
-      header .nav-link:last-child { grid-column:2; grid-row:2; font-size:.65rem; }
-      .grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; padding:14px 12px 35px; }
-      .win-body img { aspect-ratio:.82 / 1; }
-    }
-
-
-    /* KIRA dark editorial direction */
-    body, body.shop-open { background:#080808 !important; background-image:none !important; color:#f2f2f2 !important; }
-    .landing-screen {
-      background:
-        linear-gradient(90deg, rgba(0,0,0,.58), rgba(0,0,0,.16)),
-        linear-gradient(0deg, rgba(0,0,0,.28), transparent 50%),
-        url("fon") center center / cover no-repeat,
-        #171717;
-    }
-    .landing-nav {
-      position:absolute; inset:50% auto auto 50%; transform:translate(-50%,-50%);
-      width:min(620px,80vw); display:flex; justify-content:center;
-      gap:clamp(28px,8vw,110px); margin:0;
-    }
-    .landing-nav button {
-      background:transparent; border:0; border-bottom:1px solid rgba(255,255,255,.7);
-      color:#fff; padding:8px 2px 10px;
-      font:600 clamp(1.25rem,3vw,2.4rem)/1 Arial,sans-serif;
-      letter-spacing:.04em; cursor:pointer; transition:opacity .2s ease;
-    }
-    .landing-nav button:hover { background:transparent; color:#fff; opacity:.58; }
-    .landing-bottom,.landing-coordinate { display:none !important; }
-    body.shop-open header {
-      background:#080808 !important; color:#f4f4f4 !important;
-      border-bottom:1px solid #292929 !important;
-    }
-    body.shop-open .central-logo:after { color:#f4f4f4 !important; }
-    body.shop-open .nav-link { color:#f4f4f4 !important; }
-    body.shop-open .catalog-menu { background:#080808 !important; border:1px solid #292929 !important; border-top:0 !important; }
-    body.shop-open .catalog-category { background:#111 !important; color:#f4f4f4 !important; border:1px solid #333 !important; }
-    body.shop-open .catalog-category:hover { background:#eee !important; color:#080808 !important; }
-    body.shop-open .currency-bar { background:#080808 !important; }
-    body.shop-open .currency-switch { background:#111 !important; border:1px solid #333 !important; }
-    body.shop-open .currency-btn { color:#aaa !important; }
-    body.shop-open .currency-btn.active { background:#eee !important; color:#080808 !important; }
-    body.shop-open .grid { background:#080808 !important; }
-    body.shop-open .win-window { background:#080808 !important; color:#f4f4f4 !important; }
-    body.shop-open .win-body img { background:#141414 !important; }
-    body.shop-open .win-footer-btn { background:#080808 !important; color:#f4f4f4 !important; }
-    body.shop-open .win-footer-btn:hover { background:#080808 !important; color:#aaa !important; }
-    body.shop-open .marquee-container { background:#f2f2f2 !important; color:#080808 !important; }
-    body.shop-open .footer-info { background:#080808 !important; color:#aaa !important; }
-    @media (max-width:760px) {
-      .landing-nav { width:82vw; gap:clamp(28px,12vw,70px); }
-      .landing-nav button { font-size:1.35rem; }
-    }
-
-
-    /* Restore original brand mark in the centered shop header */
-    .central-logo {
-      width:65px !important;
-      height:65px !important;
-      border-radius:50% !important;
-      overflow:hidden !important;
-      display:flex !important;
-      align-items:center !important;
-      justify-content:center !important;
-      background:transparent !important;
-    }
-    .central-logo:after { content:none !important; display:none !important; }
-    .central-logo img {
-      display:block !important;
-      width:100% !important;
-      height:100% !important;
-      object-fit:contain !important;
-    }
-    .landing-topline { justify-content:center !important; }
-    .landing-brand.landing-logo-only {
-      width:auto !important;
-      max-width:190px;
-      padding:0 !important;
-      background:transparent !important;
-      display:flex;
-      justify-content:center;
-      align-items:center;
-    }
-    .landing-logo-only img {
-      display:block;
-      width:clamp(100px,14vw,170px);
-      max-height:110px;
-      object-fit:contain;
-    }
-    .landing-wordmark,.landing-subline,.landing-code { display:none !important; }
-    @media (max-width:760px) {
-      .central-logo { width:52px !important; height:52px !important; }
-      .landing-logo-only img { width:105px; max-height:80px; }
-    }
-
-
-    /* Final single-row header: catalog | centered logo | cart */
-    body.shop-open header {
-      display:grid !important;
-      grid-template-columns:minmax(0,1fr) 65px minmax(0,1fr) !important;
-      grid-template-rows:auto !important;
-      align-items:center !important;
-      gap:8px !important;
-      padding:8px 12px !important;
-    }
-    body.shop-open header > .nav-link:first-child {
-      grid-column:1 !important; grid-row:1 !important;
-      justify-self:start !important; text-align:left !important;
-      white-space:nowrap !important; min-width:0 !important;
-    }
-    body.shop-open header > .central-logo {
-      grid-column:2 !important; grid-row:1 !important;
-      justify-self:center !important; align-self:center !important;
-      width:52px !important; height:52px !important;
-    }
-    body.shop-open header > .nav-link:last-of-type {
-      grid-column:3 !important; grid-row:1 !important;
-      justify-self:end !important; text-align:right !important;
-      white-space:nowrap !important; min-width:0 !important;
-      font-size:clamp(.55rem,1.8vw,.72rem) !important;
-    }
-    body.shop-open header > .catalog-menu {
-      grid-column:1 / -1 !important;
-      grid-row:2 !important;
-    }
-    @media (min-width:761px) {
-      body.shop-open header { grid-template-columns:minmax(0,1fr) 65px minmax(0,1fr) !important; }
-      body.shop-open header > .central-logo { width:65px !important; height:65px !important; }
-    }
-
-
-    /* KIRA / RETRO PC + PDA interface */
-    :root {
-      --bg-color:#17202b;
-      --card-bg:#c0c0c0;
-      --window-border:#101820;
-      --text-color:#111820;
-      --dim-text:#52606b;
-      --accent:#173c68;
-    }
-    * { font-family:Tahoma, Geneva, "MS Sans Serif", Arial, sans-serif !important; }
-    body, body.shop-open {
-      color:#111820 !important;
-      background-color:#17202b !important;
-      background-image:
-        radial-gradient(ellipse at center, rgba(42,65,84,.34), transparent 70%),
-        repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0px,rgba(255,255,255,.018) 1px,transparent 1px,transparent 3px) !important;
-      padding-bottom:18px !important;
-    }
-
-    /* Desktop / welcome screen */
-    .landing-screen {
-      min-height:100svh !important;
-      padding:clamp(18px,4vw,54px) !important;
-      display:flex !important;
-      flex-direction:column !important;
-      align-items:center !important;
-      justify-content:center !important;
-      gap:26px !important;
-      color:#111820 !important;
-      background:
-        radial-gradient(circle at 50% 45%,rgba(80,112,137,.42),transparent 55%),
-        repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0px,rgba(255,255,255,.025) 1px,transparent 1px,transparent 4px),
-        #17202b !important;
-    }
-    .landing-topline {
-      width:min(620px,94vw) !important;
-      padding:24px 20px !important;
-      justify-content:center !important;
-      background:#c0c0c0 !important;
-      border:2px solid !important;
-      border-color:#fff #404040 #404040 #fff !important;
-      box-shadow:inset 1px 1px #dfdfdf, 5px 7px 0 rgba(0,0,0,.24) !important;
-    }
-    .landing-brand.landing-logo-only { width:auto !important; max-width:190px !important; padding:0 !important; background:transparent !important; }
-    .landing-logo-only img { width:clamp(100px,14vw,150px) !important; max-height:105px !important; object-fit:contain !important; filter:grayscale(1) contrast(1.2) !important; }
-    .landing-nav {
-      position:static !important;
-      inset:auto !important;
-      transform:none !important;
-      width:min(620px,94vw) !important;
-      display:grid !important;
-      grid-template-columns:1fr 1fr !important;
-      gap:0 !important;
-      margin:0 !important;
-      padding:18px !important;
-      background:#c0c0c0 !important;
-      border:2px solid !important;
-      border-color:#fff #404040 #404040 #fff !important;
-      box-shadow:inset 1px 1px #dfdfdf, 5px 7px 0 rgba(0,0,0,.24) !important;
-    }
-    .landing-nav:before {
-      content:"KIRA KALCHEUSKI  /  SYSTEM MENU";
-      grid-column:1/-1;
-      display:block;
-      margin:-18px -18px 18px;
-      padding:8px 11px;
-      color:#fff;
-      background:linear-gradient(90deg,#0b315d,#3b6b99);
-      font:bold 12px Tahoma,sans-serif;
-      letter-spacing:.04em;
-    }
-    .landing-nav button {
-      position:relative !important;
-      justify-self:stretch !important;
-      margin:5px !important;
-      padding:17px 10px !important;
-      color:#111 !important;
-      background:#c0c0c0 !important;
-      border:2px solid !important;
-      border-color:#fff #404040 #404040 #fff !important;
-      border-bottom-color:#404040 !important;
-      font:bold 15px Tahoma,sans-serif !important;
-      letter-spacing:.08em !important;
-      box-shadow:inset 1px 1px #dfdfdf !important;
-    }
-    .landing-nav button:hover { color:#fff !important; background:#173c68 !important; opacity:1 !important; }
-    .landing-nav button:active { border-color:#404040 #fff #fff #404040 !important; transform:translate(1px,1px); }
-
-    /* Store header as a compact PDA toolbar */
-    body.shop-open header {
-      display:grid !important;
-      grid-template-columns:minmax(0,1fr) 52px minmax(0,1fr) !important;
-      grid-template-rows:auto !important;
-      align-items:center !important;
-      gap:8px !important;
-      padding:7px 10px !important;
-      background:#c0c0c0 !important;
-      border:2px solid !important;
-      border-color:#fff #404040 #404040 #fff !important;
-      box-shadow:0 3px 0 rgba(0,0,0,.28) !important;
-    }
-    body.shop-open header .nav-link {
-      color:#111 !important;
-      background:#c0c0c0 !important;
-      border:2px solid !important;
-      border-color:#fff #404040 #404040 #fff !important;
-      padding:9px 8px !important;
-      font:bold 11px Tahoma,sans-serif !important;
-      letter-spacing:0 !important;
-      text-transform:uppercase !important;
-      white-space:nowrap !important;
-    }
-    body.shop-open header > .nav-link:first-child { grid-column:1 !important; grid-row:1 !important; justify-self:start !important; }
-    body.shop-open header > .central-logo { grid-column:2 !important; grid-row:1 !important; justify-self:center !important; width:48px !important; height:48px !important; border:1px solid #777 !important; background:#111 !important; }
-    body.shop-open header > .nav-link:last-of-type { grid-column:3 !important; grid-row:1 !important; justify-self:end !important; }
-    body.shop-open header .catalog-menu {
-      grid-column:1/-1 !important; grid-row:2 !important;
-      background:#c0c0c0 !important; border:2px solid !important;
-      border-color:#fff #404040 #404040 #fff !important;
-      padding:8px !important;
-    }
-    body.shop-open .catalog-category,
-    body.shop-open .currency-switch,
-    body.shop-open .currency-btn {
-      color:#111 !important; background:#c0c0c0 !important;
-      border:2px solid !important; border-color:#fff #404040 #404040 #fff !important;
-      font:bold 11px Tahoma,sans-serif !important;
-    }
-    body.shop-open .currency-bar { padding:12px 12px 0 !important; }
-    body.shop-open .currency-btn.active { color:#fff !important; background:#173c68 !important; }
-    body.shop-open .grid {
-      display:grid !important;
-      grid-template-columns:repeat(2,minmax(0,1fr)) !important;
-      gap:14px !important;
-      padding:14px 12px 28px !important;
-      background:transparent !important;
-    }
-    body.shop-open .win-window {
-      background:#c0c0c0 !important;
-      color:#111 !important;
-      border:2px solid !important;
-      border-color:#fff #404040 #404040 #fff !important;
-      border-radius:0 !important;
-      box-shadow:2px 3px 0 rgba(0,0,0,.24) !important;
-    }
-    body.shop-open .win-titlebar {
-      display:flex !important;
-      color:#fff !important;
-      background:linear-gradient(90deg,#0b315d,#3b6b99) !important;
-      border:0 !important;
-      border-radius:0 !important;
-      padding:6px 8px !important;
-      font:bold 11px Tahoma,sans-serif !important;
-    }
-    body.shop-open .win-body { background:#c0c0c0 !important; }
-    body.shop-open .win-body img { background:#b8b8b8 !important; aspect-ratio:.86/1 !important; object-fit:contain !important; }
-    body.shop-open .win-footer-btn {
-      color:#111 !important; background:#c0c0c0 !important;
-      border:2px solid !important; border-color:#fff #404040 #404040 #fff !important;
-      padding:10px 8px !important; text-align:left !important;
-      font:bold 11px Tahoma,sans-serif !important;
-    }
-    body.shop-open .marquee-container {
-      margin:12px !important; padding:9px !important;
-      color:#fff !important; background:#173c68 !important;
-      border:2px solid !important; border-color:#404040 #fff #fff #404040 !important;
-      font:bold 11px Tahoma,sans-serif !important;
-    }
-    body.shop-open .footer-info {
-      margin:12px !important; padding:14px !important;
-      color:#111 !important; background:#c0c0c0 !important;
-      border:2px solid !important; border-color:#fff #404040 #404040 #fff !important;
-      font:12px/1.5 Tahoma,sans-serif !important;
-    }
-
-    /* Product, cart and checkout dialogs */
-    body.shop-open .modal { background:rgba(5,12,20,.78) !important; }
-    body.shop-open .modal-content {
-      color:#111 !important; background:#c0c0c0 !important;
-      border:2px solid !important; border-color:#fff #404040 #404040 #fff !important;
-      border-radius:0 !important; box-shadow:8px 10px 0 rgba(0,0,0,.35) !important;
-      font:12px Tahoma,sans-serif !important;
-    }
-    body.shop-open .modal-content input,
-    body.shop-open .modal-content select,
-    body.shop-open .modal-content textarea {
-      color:#111 !important; background:#fff !important;
-      border:2px solid !important; border-color:#404040 #fff #fff #404040 !important;
-      border-radius:0 !important;
-    }
-    body.shop-open .modal-content button,
-    body.shop-open .close-btn {
-      color:#111 !important; background:#c0c0c0 !important;
-      border:2px solid !important; border-color:#fff #404040 #404040 #fff !important;
-      border-radius:0 !important; font:bold 11px Tahoma,sans-serif !important;
-    }
-    body.shop-open .close-btn { color:#111 !important; }
-    @media (max-width:760px) {
-      .landing-topline,.landing-nav { width:min(94vw,520px) !important; }
-      .landing-nav button { padding:15px 5px !important; font-size:13px !important; }
-      body.shop-open header { grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr) !important; }
-      body.shop-open header .nav-link { font-size:9px !important; padding:8px 5px !important; }
-      body.shop-open .grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:9px !important; padding:10px 8px 22px !important; }
-      body.shop-open .win-titlebar { font-size:9px !important; }
-      body.shop-open .win-footer-btn { font-size:10px !important; }
-    }
-
-
-    /* DARK FRUTIGER AERO / WINDOWS 7 */
-    :root {
-      --bg-color:#080d15;
-      --card-bg:rgba(19,29,43,.86);
-      --window-border:rgba(153,205,255,.32);
-      --text-color:#eaf5ff;
-      --dim-text:#9fb5c9;
-      --accent:#4ba9e8;
-    }
-    html,body { min-height:100%; background:#080d15 !important; color:#eaf5ff !important; }
-    body,body.shop-open,body.about-open {
-      font-family:"Segoe UI",Tahoma,Arial,sans-serif !important;
-      color:#eaf5ff !important;
-      background:
-        radial-gradient(ellipse at 50% -10%,rgba(49,117,166,.25),transparent 55%),
-        linear-gradient(145deg,#111c2a 0%,#080d15 62%,#101a27 100%) !important;
-      padding-bottom:0 !important;
-    }
-    body:not(.shop-open):not(.about-open) { overflow:hidden !important; height:100svh !important; }
-    .landing-screen {
-      position:fixed !important; inset:0 !important; z-index:20 !important;
-      width:100%; height:100svh !important; min-height:100svh !important;
-      overflow:hidden !important; box-sizing:border-box !important;
-      padding:clamp(22px,6vw,80px) !important;
-      display:flex !important; align-items:center !important; justify-content:center !important;
-      gap:clamp(34px,7vh,76px) !important;
-      background:
-        radial-gradient(ellipse at 50% 35%,rgba(77,157,213,.2),transparent 48%),
-        linear-gradient(135deg,rgba(8,15,25,.86),rgba(8,13,22,.95)),
-        url("fon.png") center/cover no-repeat,#09111c !important;
-    }
-    .landing-topline {
-      width:auto !important; padding:22px 30px !important;
-      background:linear-gradient(135deg,rgba(213,239,255,.17),rgba(40,79,111,.12)) !important;
-      border:1px solid rgba(194,226,255,.3) !important;
-      border-radius:18px !important;
-      box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 45px rgba(0,0,0,.42),0 0 28px rgba(72,166,232,.12) !important;
-      backdrop-filter:blur(18px) saturate(145%) !important;
-      -webkit-backdrop-filter:blur(18px) saturate(145%) !important;
-    }
-    .landing-brand.landing-logo-only { background:transparent !important; padding:0 !important; }
-    .landing-logo-only img { width:clamp(110px,16vw,180px) !important; max-height:130px !important; filter:drop-shadow(0 2px 12px rgba(255,255,255,.2)) !important; }
-    .landing-nav {
-      position:static !important; inset:auto !important; transform:none !important;
-      width:min(440px,88vw) !important; display:grid !important;
-      grid-template-columns:1fr 1fr !important; gap:14px !important;
-      margin:0 !important; padding:16px !important;
-      background:linear-gradient(135deg,rgba(204,231,255,.16),rgba(32,64,92,.18)) !important;
-      border:1px solid rgba(180,220,255,.28) !important; border-radius:18px !important;
-      box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 14px 40px rgba(0,0,0,.38) !important;
-      backdrop-filter:blur(20px) saturate(150%) !important;
-      -webkit-backdrop-filter:blur(20px) saturate(150%) !important;
-    }
-    .landing-nav:before { display:none !important; content:none !important; }
-    .landing-nav button {
-      margin:0 !important; padding:18px 12px !important;
-      color:#edf8ff !important;
-      background:linear-gradient(180deg,rgba(200,232,255,.23),rgba(54,103,145,.17) 48%,rgba(10,23,37,.55)) !important;
-      border:1px solid rgba(190,226,255,.4) !important; border-radius:10px !important;
-      box-shadow:inset 0 1px 0 rgba(255,255,255,.48),inset 0 -1px 0 rgba(0,0,0,.5),0 5px 16px rgba(0,0,0,.28) !important;
-      font:600 15px "Segoe UI",Tahoma,sans-serif !important; letter-spacing:.16em !important;
-      text-shadow:0 1px 4px #000 !important;
-    }
-    .landing-nav button:hover { color:#fff !important; background:linear-gradient(180deg,rgba(104,190,255,.46),rgba(25,92,145,.42)) !important; box-shadow:0 0 22px rgba(70,170,235,.35),inset 0 1px 0 rgba(255,255,255,.65) !important; }
-    .landing-nav button:active { transform:translateY(1px) !important; }
-
-    body.shop-open { overflow-x:hidden !important; }
-    body.shop-open header {
-      background:linear-gradient(180deg,rgba(52,79,105,.9),rgba(13,23,36,.94)) !important;
-      border:1px solid rgba(154,203,242,.38) !important; border-radius:0 0 14px 14px !important;
-      box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 8px 26px rgba(0,0,0,.4) !important;
-      backdrop-filter:blur(18px) !important; -webkit-backdrop-filter:blur(18px) !important;
-    }
-    body.shop-open header .nav-link {
-      color:#eaf6ff !important; background:linear-gradient(180deg,rgba(201,232,255,.22),rgba(31,59,83,.42)) !important;
-      border:1px solid rgba(180,220,255,.38) !important; border-radius:8px !important;
-      box-shadow:inset 0 1px 0 rgba(255,255,255,.36),0 3px 8px rgba(0,0,0,.25) !important;
-      font:600 11px "Segoe UI",sans-serif !important; text-shadow:0 1px 3px #000 !important;
-    }
-    body.shop-open header .central-logo { border:1px solid rgba(193,226,255,.45) !important; box-shadow:0 0 16px rgba(71,167,226,.24) !important; }
-    body.shop-open header .catalog-menu {
-      background:rgba(12,23,36,.96) !important; border:1px solid rgba(160,207,245,.3) !important;
-      border-radius:0 0 12px 12px !important; box-shadow:0 12px 26px rgba(0,0,0,.45) !important;
-      backdrop-filter:blur(18px) !important;
-    }
-    body.shop-open .catalog-category,body.shop-open .currency-switch,body.shop-open .currency-btn {
-      color:#eaf6ff !important; background:linear-gradient(180deg,rgba(175,218,250,.17),rgba(24,46,68,.55)) !important;
-      border:1px solid rgba(164,210,247,.28) !important; border-radius:7px !important;
-      font:600 11px "Segoe UI",sans-serif !important;
-    }
-    body.shop-open .catalog-category:hover,body.shop-open .currency-btn.active {
-      background:linear-gradient(180deg,rgba(91,177,235,.6),rgba(23,87,137,.7)) !important; color:#fff !important;
-    }
-    body.shop-open .currency-bar { padding:13px 14px 4px !important; }
-    body.shop-open .grid { background:transparent !important; gap:15px !important; padding:14px !important; }
-    body.shop-open .win-window {
-      color:#eaf6ff !important; background:linear-gradient(145deg,rgba(37,54,73,.92),rgba(12,21,33,.96)) !important;
-      border:1px solid rgba(163,210,248,.32) !important; border-radius:12px !important;
-      box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 8px 24px rgba(0,0,0,.34) !important;
-      overflow:hidden !important;
-    }
-    body.shop-open .win-titlebar {
-      color:#f0f8ff !important;
-      background:linear-gradient(180deg,rgba(128,190,231,.42),rgba(32,73,106,.55)) !important;
-      border-bottom:1px solid rgba(185,222,250,.25) !important; border-radius:0 !important;
-      padding:8px 10px !important; font:600 11px "Segoe UI",sans-serif !important;
-      text-shadow:0 1px 3px #000 !important;
-    }
-    body.shop-open .win-body,body.shop-open .win-body img { background:rgba(7,14,23,.82) !important; }
-    body.shop-open .win-body img { object-fit:contain !important; }
-    body.shop-open .win-footer-btn {
-      color:#eaf6ff !important; background:linear-gradient(180deg,rgba(128,190,231,.23),rgba(23,49,72,.72)) !important;
-      border:1px solid rgba(170,215,248,.32) !important; border-radius:7px !important;
-      font:600 11px "Segoe UI",sans-serif !important;
-    }
-    body.shop-open .marquee-container {
-      color:#dceeff !important; background:linear-gradient(90deg,rgba(20,54,80,.92),rgba(12,24,39,.94)) !important;
-      border-top:1px solid rgba(151,204,245,.28) !important; border-bottom:1px solid rgba(151,204,245,.28) !important;
-    }
-    body.shop-open .footer-info {
-      color:#c5d9ea !important; background:linear-gradient(145deg,rgba(37,54,73,.85),rgba(12,21,33,.92)) !important;
-      border:1px solid rgba(163,210,248,.28) !important; border-radius:12px !important;
-      box-shadow:inset 0 1px 0 rgba(255,255,255,.12) !important;
-    }
-    body.shop-open .modal { background:rgba(1,7,14,.78) !important; backdrop-filter:blur(9px) !important; }
-    body.shop-open .modal-content {
-      color:#eaf6ff !important; background:linear-gradient(145deg,rgba(38,59,80,.98),rgba(10,19,31,.99)) !important;
-      border:1px solid rgba(177,220,250,.4) !important; border-radius:14px !important;
-      box-shadow:0 18px 55px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.2) !important;
-    }
-    body.shop-open .modal-content input,body.shop-open .modal-content select,body.shop-open .modal-content textarea {
-      color:#f2f8ff !important; background:rgba(4,12,22,.8) !important;
-      border:1px solid rgba(160,205,245,.4) !important; border-radius:6px !important;
-    }
-    body.shop-open .modal-content button,body.shop-open .close-btn {
-      color:#eff8ff !important; background:linear-gradient(180deg,rgba(135,194,235,.32),rgba(22,55,83,.72)) !important;
-      border:1px solid rgba(181,222,250,.4) !important; border-radius:7px !important;
-    }
-
-    /* ABOUT is its own full-screen page, not a scroll destination */
-    .about-screen { display:none; }
-    body.about-open .landing-screen,body.about-open header,body.about-open .currency-bar,
-    body.about-open #product-grid,body.about-open .marquee-container,body.about-open .footer-info { display:none !important; }
-    body.about-open { overflow:hidden !important; height:100svh !important; }
-    body.about-open .about-screen {
-      position:fixed; inset:0; z-index:30; display:flex; align-items:center; justify-content:center;
-      padding:22px; box-sizing:border-box; overflow:auto;
-      background:radial-gradient(ellipse at 50% 20%,rgba(67,139,190,.22),transparent 55%),linear-gradient(145deg,#111e2c,#070c13);
-    }
-    .aero-window {
-      width:min(680px,94vw); overflow:hidden; border:1px solid rgba(183,222,250,.4); border-radius:14px;
-      background:linear-gradient(145deg,rgba(33,53,73,.96),rgba(9,17,28,.98));
-      box-shadow:0 20px 70px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.2);
-      backdrop-filter:blur(20px);
-    }
-    .aero-titlebar {
-      display:flex; align-items:center; justify-content:space-between; padding:10px 14px;
-      color:#f3faff; background:linear-gradient(180deg,rgba(143,203,242,.48),rgba(33,80,117,.62));
-      border-bottom:1px solid rgba(202,232,255,.3); font:600 12px "Segoe UI",sans-serif;
-      text-shadow:0 1px 3px #000;
-    }
-    .aero-titlebar button,.aero-content button {
-      color:#f2f9ff; background:linear-gradient(180deg,rgba(155,211,247,.3),rgba(26,68,101,.7));
-      border:1px solid rgba(193,226,250,.4); border-radius:6px; padding:7px 13px;
-    }
-    .aero-content { padding:clamp(22px,5vw,42px); color:#e0edf8; font:15px/1.7 "Segoe UI",sans-serif; }
-    .aero-content img { width:76px; height:76px; object-fit:contain; float:right; margin:0 0 20px 20px; }
-    .aero-content h1 { font-size:clamp(20px,4vw,30px); letter-spacing:.08em; color:#fff; }
-    .aero-content p { color:#bfd2e3; }
-    @media(max-width:760px) {
-      .landing-screen { gap:38px !important; }
-      .landing-topline { padding:18px 24px !important; }
-      .landing-nav { width:min(420px,92vw) !important; }
-      body.shop-open .grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:10px !important; }
-    }
-
   </style>
 </head>
 <body>
 
-  <!-- Главная-заставка в духе независимого fashion-проекта -->
-  <section class="landing-screen" id="landing-screen">
-    <div class="landing-topline">
-      <div class="landing-brand landing-logo-only">
-        <img src="logo.png" alt="Kira Kalcheuski logo">
-      </div>
-    </div>
-    <nav class="landing-nav" aria-label="Main navigation">
-      <button onclick="enterShop()">SHOP</button>
-      <button onclick="showAbout()">ABOUT</button>
-    </nav>
-  </section>
-
-  <section class="about-screen" id="about-screen">
-    <div class="aero-window">
-      <div class="aero-titlebar">
-        <span>KIRA / ABOUT</span>
-        <button onclick="backToLanding()" aria-label="Close">×</button>
-      </div>
-      <div class="aero-content">
-        <img src="logo.png" alt="Kira logo">
-        <h1>ABOUT THE PROJECT</h1>
-        <p>Kira Kalcheuski — Независимый арт проект созданный в 2023 году в Могилёве, Республика Беларусь. Находясь на границе стритвира и высокой моды, я создаю вещи, вдохновлённые психологией и внутренними переживаниями человека, старым интернетом, постсоветской тоской и самоиронией.</p>
-        <button onclick="backToLanding()">← BACK</button>
-      </div>
-    </div>
-  </section>
-
   <!-- Шапка -->
   <header>
-    <button class="nav-link" id="catalog-toggle" onclick="openCatalog()" aria-expanded="false" aria-controls="catalog-menu">Каталог.exe</button>
+    <button class="nav-link" onclick="openCatalog()">Каталог.exe</button>
     <div class="central-logo">
       <img src="logo.png" alt="logo" onerror="this.src='https://via.placeholder.com/65/000000/ffffff?text=KIRA'">
     </div>
     <button class="nav-link" onclick="openCart()">Корзина.exe (<span id="cart-count">0</span>)</button>
-    <div class="catalog-menu" id="catalog-menu">
-      <button class="catalog-category" onclick="filterCategory('hoodies')">Худи</button>
-      <button class="catalog-category" onclick="filterCategory('accessories')">Аксессуары</button>
-    </div>
   </header>
 
   <!-- Переключатель валюты -->
@@ -1145,7 +470,7 @@
     </div>
   </div>
 
-  <div class="footer-info" id="brand-about">
+  <div class="footer-info">
     Kira Kalcheuski — Независимый арт проект созданный в 2023 году в Могилёве Республика Беларусь. Находясь на границе стритвира и высокой моды, я создаю вещи вдохновленные психологией и внутренними переживаниями человека, старым интернетом, постсоветской тоской и самоиронией.<br><br>
     все права защищены
   </div>
@@ -1335,7 +660,6 @@
     }
 
     let currentCurrency = 'RUB';
-    let currentCategory = 'all';
     let currentProduct = null;
     let selectedSize = null;
     let cart = [];
@@ -1343,7 +667,6 @@
     const products = [
       {
         id: 6,
-        category: "hoodies",
         filename: "худи «ГРЯЗЬ+»",
         priceRUB: 3290,
         priceBYN: 120,
@@ -1356,7 +679,6 @@
       },
       {
         id: 2,
-        category: "accessories",
         filename: "hat «Розовое»",
         priceRUB: 1800,
         priceBYN: 65,
@@ -1366,7 +688,6 @@
       },
       {
         id: 3,
-        category: "accessories",
         filename: "hat «ГРЯЗЬ»",
         priceRUB: 1800,
         priceBYN: 65,
@@ -1376,7 +697,6 @@
       },
       {
         id: 1,
-        category: "accessories",
         filename: "hat «ГРЯЗЬ+»",
         priceRUB: 2000,
         priceBYN: 73,
@@ -1386,7 +706,6 @@
       },
       {
         id: 4,
-        category: "accessories",
         filename: "hat «KIRA» black",
         priceRUB: 1800,
         priceBYN: 65,
@@ -1396,7 +715,6 @@
       },
       {
         id: 5,
-        category: "accessories",
         filename: "hat «KIRA» white",
         priceRUB: 1800,
         priceBYN: 65,
@@ -1406,32 +724,11 @@
       }
     ];
 
-    function showAbout() {
-      document.body.classList.add('about-open');
-      document.body.classList.remove('shop-open');
-      window.scrollTo({top:0,behavior:'instant'});
-    }
-
-    function backToLanding() {
-      document.body.classList.remove('about-open','shop-open');
-      window.scrollTo({top:0,behavior:'instant'});
-    }
-
-    function enterShop() {
-      document.body.classList.add('shop-open');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
     function renderProducts() {
       const grid = document.getElementById('product-grid');
       if (!grid) return;
       grid.innerHTML = '';
-      const visibleProducts = currentCategory === 'all'
-        ? products
-        : products.filter(p => currentCategory === 'hoodies'
-          ? p.category === 'hoodies'
-          : p.category === 'accessories');
-      visibleProducts.forEach(p => {
+      products.forEach(p => {
         const price = currentCurrency === 'RUB' 
           ? `${p.priceRUB} RUB` 
           : `${p.priceBYN} BYN`;
@@ -1581,32 +878,7 @@
     }
 
     function openCatalog() {
-      const menu = document.getElementById('catalog-menu');
-      const toggle = document.getElementById('catalog-toggle');
-
-      // Если открыта категория, возвращаем полный каталог и оставляем меню открытым.
-      if (currentCategory !== 'all') {
-        currentCategory = 'all';
-        renderProducts();
-        menu.classList.add('active');
-        toggle.setAttribute('aria-expanded', 'true');
-        document.getElementById('product-grid').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        return;
-      }
-
-      // На общей ленте кнопка по-прежнему открывает и закрывает меню категорий.
-      const isOpen = menu.classList.toggle('active');
-      toggle.setAttribute('aria-expanded', String(isOpen));
-    }
-
-    function filterCategory(category) {
-      currentCategory = category;
-      renderProducts();
-      const menu = document.getElementById('catalog-menu');
-      const toggle = document.getElementById('catalog-toggle');
-      menu.classList.remove('active');
-      toggle.setAttribute('aria-expanded', 'false');
-      document.getElementById('product-grid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function submitOrder() {
