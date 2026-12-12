@@ -83,6 +83,40 @@
       text-decoration: underline;
     }
 
+    /* Выпадающее меню каталога */
+    .catalog-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      padding: 10px 12px 12px;
+      background: #0a0a0a;
+      border-bottom: 2px solid var(--window-border);
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .catalog-menu.active {
+      display: grid;
+    }
+
+    .catalog-category {
+      padding: 13px 10px;
+      border: 1px solid var(--window-border);
+      background: #151515;
+      color: #fff;
+      font: inherit;
+      font-size: 0.8rem;
+      text-align: left;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .catalog-category:hover {
+      background: #292929;
+    }
+
     /* Белый логотип по центру */
     .central-logo {
       width: 65px;
@@ -445,11 +479,15 @@
 
   <!-- Шапка -->
   <header>
-    <button class="nav-link" onclick="openCatalog()">Каталог.exe</button>
+    <button class="nav-link" id="catalog-toggle" onclick="openCatalog()" aria-expanded="false" aria-controls="catalog-menu">Каталог.exe</button>
     <div class="central-logo">
       <img src="logo.png" alt="logo" onerror="this.src='https://via.placeholder.com/65/000000/ffffff?text=KIRA'">
     </div>
     <button class="nav-link" onclick="openCart()">Корзина.exe (<span id="cart-count">0</span>)</button>
+    <div class="catalog-menu" id="catalog-menu">
+      <button class="catalog-category" onclick="filterCategory('hoodies')">Худи</button>
+      <button class="catalog-category" onclick="filterCategory('accessories')">Аксессуары</button>
+    </div>
   </header>
 
   <!-- Переключатель валюты -->
@@ -660,6 +698,7 @@
     }
 
     let currentCurrency = 'RUB';
+    let currentCategory = 'all';
     let currentProduct = null;
     let selectedSize = null;
     let cart = [];
@@ -667,6 +706,7 @@
     const products = [
       {
         id: 6,
+        category: "hoodies",
         filename: "худи «ГРЯЗЬ+»",
         priceRUB: 3290,
         priceBYN: 120,
@@ -679,6 +719,7 @@
       },
       {
         id: 2,
+        category: "accessories",
         filename: "hat «Розовое»",
         priceRUB: 1800,
         priceBYN: 65,
@@ -688,6 +729,7 @@
       },
       {
         id: 3,
+        category: "accessories",
         filename: "hat «ГРЯЗЬ»",
         priceRUB: 1800,
         priceBYN: 65,
@@ -697,6 +739,7 @@
       },
       {
         id: 1,
+        category: "accessories",
         filename: "hat «ГРЯЗЬ+»",
         priceRUB: 2000,
         priceBYN: 73,
@@ -706,6 +749,7 @@
       },
       {
         id: 4,
+        category: "accessories",
         filename: "hat «KIRA» black",
         priceRUB: 1800,
         priceBYN: 65,
@@ -715,6 +759,7 @@
       },
       {
         id: 5,
+        category: "accessories",
         filename: "hat «KIRA» white",
         priceRUB: 1800,
         priceBYN: 65,
@@ -728,7 +773,12 @@
       const grid = document.getElementById('product-grid');
       if (!grid) return;
       grid.innerHTML = '';
-      products.forEach(p => {
+      const visibleProducts = currentCategory === 'all'
+        ? products
+        : products.filter(p => currentCategory === 'hoodies'
+          ? p.category === 'hoodies'
+          : p.category === 'accessories');
+      visibleProducts.forEach(p => {
         const price = currentCurrency === 'RUB' 
           ? `${p.priceRUB} RUB` 
           : `${p.priceBYN} BYN`;
@@ -878,7 +928,20 @@
     }
 
     function openCatalog() {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const menu = document.getElementById('catalog-menu');
+      const toggle = document.getElementById('catalog-toggle');
+      const isOpen = menu.classList.toggle('active');
+      toggle.setAttribute('aria-expanded', String(isOpen));
+    }
+
+    function filterCategory(category) {
+      currentCategory = category;
+      renderProducts();
+      const menu = document.getElementById('catalog-menu');
+      const toggle = document.getElementById('catalog-toggle');
+      menu.classList.remove('active');
+      toggle.setAttribute('aria-expanded', 'false');
+      document.getElementById('product-grid').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     function submitOrder() {
