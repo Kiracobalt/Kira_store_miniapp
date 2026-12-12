@@ -928,13 +928,22 @@
     }
 
     function openCatalog() {
-      currentCategory = 'all';
-      renderProducts();
       const menu = document.getElementById('catalog-menu');
       const toggle = document.getElementById('catalog-toggle');
-      menu.classList.remove('active');
-      toggle.setAttribute('aria-expanded', 'false');
-      document.getElementById('product-grid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      // Если открыта категория, возвращаем полный каталог и оставляем меню открытым.
+      if (currentCategory !== 'all') {
+        currentCategory = 'all';
+        renderProducts();
+        menu.classList.add('active');
+        toggle.setAttribute('aria-expanded', 'true');
+        document.getElementById('product-grid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+
+      // На общей ленте кнопка по-прежнему открывает и закрывает меню категорий.
+      const isOpen = menu.classList.toggle('active');
+      toggle.setAttribute('aria-expanded', String(isOpen));
     }
 
     function filterCategory(category) {
