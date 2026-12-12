@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KIRA KALCHEUSKI // EXECUTABLE</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg-color: #000000;
+      --card-bg: #121212;
+      --window-border: #444;
+      --text-color: #ffffff;
+      --dim-text: #888888;
+      --accent: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: monospace, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      background-image:
+        linear-gradient(rgba(0, 0, 0, 0.48), rgba(0, 0, 0, 0.48)),
+        url("wll.png");
+      background-position: center center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      color: var(--text-color);
+      padding-bottom: 50px;
+      overflow-x: hidden;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        background-attachment: scroll;
+        background-position: center top;
+      }
+    }
+
+    /* Шапка */
+    header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 65px minmax(0, 1fr);
+      align-items: center;
+      padding: 8px 12px;
+      border-bottom: 2px solid var(--window-border);
+      background: #0a0a0a;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-link {
+      background: none;
+      border: none;
+      color: var(--text-color);
+      font-size: 0.68rem;
+      line-height: 1.2;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.45px;
+      white-space: nowrap;
+      padding: 6px 0;
+    }
+
+    header .nav-link:first-child {
+      justify-self: start;
+      text-align: left;
+    }
+
+    header .nav-link:last-child {
+      justify-self: end;
+      text-align: right;
+    }
+
+    .nav-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Выпадающее меню каталога */
+    .catalog-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      padding: 10px 12px 12px;
+      background: #0a0a0a;
+      border-bottom: 2px solid var(--window-border);
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .catalog-menu.active {
+      display: grid;
+    }
+
+    .catalog-category {
+      padding: 13px 10px;
+      border: 1px solid var(--window-border);
+      background: #151515;
+      color: #fff;
+      font: inherit;
+      font-size: 0.8rem;
+      text-align: left;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .catalog-category:hover {
+      background: #292929;
+    }
+
+    /* Белый логотип по центру */
+    .central-logo {
+      width: 65px;
+      height: 65px;
+      border-radius: 50%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+    }
+
+    .central-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Переключатель валют */
+    .currency-bar {
+      display: flex;
+      justify-content: flex-end;
+      padding: 10px 15px;
+    }
+
+    .currency-switch {
+      display: flex;
+      border: 1px solid var(--window-border);
+      background: #111;
+    }
+
+    .currency-btn {
+      border: none;
+      background: none;
+      color: var(--dim-text);
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .currency-btn.active {
+      background: var(--text-color);
+      color: #000;
+    }
+
+    /* Сетка товаров */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      padding: 15px;
+    }
+
+    .win-window {
+      background: var(--card-bg);
+      border: 1px solid var(--window-border);
+      border-radius: 4px;
+      overflow: hidden;
+      cursor: pointer;
+      margin-bottom: 15px;
+    }
+
+    .win-titlebar {
+      background: #1c1c1c;
+      padding: 5px 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--window-border);
+    }
+
+    .win-title {
+      font-size: 0.7rem;
+      color: var(--dim-text);
+      text-transform: lowercase;
+    }
+
+    .win-controls {
+      display: flex;
+      gap: 4px;
+    }
+
+    .win-dot {
+      width: 10px;
+      height: 10px;
+      border: 1px solid var(--window-border);
+      background: #222;
+      display: inline-block;
+      font-size: 8px;
+      line-height: 8px;
+      text-align: center;
+      color: #aaa;
+    }
+
+    .win-body img {
+      width: 100%;
+      aspect-ratio: 1/1;
+      object-fit: cover;
+      display: block;
+      background: #1a1a1a;
+    }
+
+    .win-footer-btn {
+      width: 100%;
+      padding: 8px;
+      background: #181818;
+      border: none;
+      border-top: 1px solid var(--window-border);
+      color: var(--text-color);
+      font-size: 0.85rem;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .win-footer-btn:hover {
+      background: #252525;
+    }
+
+    /* Модальные окна */
+    .modal {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.9);
+      display: none;
+      justify-content: center;
+      align-items: flex-end;
+      z-index: 200;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: #0d0d0d;
+      width: 100%;
+      max-height: 90vh;
+      border-top: 2px solid var(--window-border);
+      padding: 20px;
+      overflow-y: auto;
+      position: relative;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      color: var(--dim-text);
+      background: #1a1a1a;
+      border: 1px solid var(--window-border);
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gallery {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      margin-bottom: 15px;
+      padding: 5px 0;
+    }
+
+    .gallery img {
+      display: block;
+      width: min(100%, 440px);
+      height: auto;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      margin: 0 auto;
+      border: 1px solid var(--window-border);
+      background: #1a1a1a;
+      cursor: zoom-in;
+    }
+
+    /* Полноэкранный просмотр изображения */
+    .image-zoom {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.96);
+      overflow: auto;
+      cursor: zoom-out;
+    }
+
+    .image-zoom.active {
+      display: flex;
+    }
+
+    .image-zoom img {
+      display: block;
+      max-width: 96vw;
+      max-height: 92vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      cursor: zoom-in;
+      transition: transform 0.2s ease;
+      transform-origin: center center;
+    }
+
+    .image-zoom img.zoomed {
+      transform: scale(1.6);
+      cursor: zoom-out;
+    }
+
+    .image-zoom-close {
+      position: fixed;
+      top: 16px;
+      right: 18px;
+      z-index: 501;
+      width: 38px;
+      height: 38px;
+      border: 1px solid #666;
+      background: #111;
+      color: #fff;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .sizes {
+      display: flex;
+      gap: 8px;
+      margin: 15px 0;
+    }
+
+    .size-btn {
+      padding: 8px 14px;
+      border: 1px solid var(--window-border);
+      background: #111;
+      color: #fff;
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+
+    .size-btn.selected {
+      background: #fff;
+      color: #000;
+      font-weight: bold;
+    }
+
+    .action-btn {
+      width: 100%;
+      padding: 12px;
+      background: #fff;
+      color: #000;
+      border: none;
+      font-weight: bold;
+      text-transform: uppercase;
+      cursor: pointer;
+      margin-top: 10px;
+      letter-spacing: 1px;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid #222;
+      font-size: 0.9rem;
+    }
+
+    .return-link {
+      color: #fff;
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+
+    .return-modal {
+      z-index: 300;
+      align-items: center;
+      padding: 18px;
+    }
+
+    .return-modal .modal-content {
+      width: 100%;
+      max-width: 480px;
+      max-height: 85vh;
+      border: 1px solid var(--window-border);
+      padding: 24px 20px;
+    }
+
+    .return-modal-text {
+      color: #ccc;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      padding-top: 12px;
+      padding-right: 8px;
+    }
+
+    .form-group {
+      margin-top: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--dim-text);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 10px;
+      background: #111;
+      border: 1px solid var(--window-border);
+      color: #fff;
+      outline: none;
+      font-size: 0.9rem;
+    }
+
+    .marquee-container {
+      border-top: 1px solid var(--window-border);
+      border-bottom: 1px solid var(--window-border);
+      background: #080808;
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 8px 0;
+      margin-top: 20px;
+      font-size: 0.75rem;
+      color: var(--dim-text);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .marquee-text {
+      display: inline-block;
+      animation: marquee 25s linear infinite;
+    }
+
+    @keyframes marquee {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+
+    .footer-info {
+      padding: 20px 15px;
+      font-size: 0.75rem;
+      color: var(--dim-text);
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Шапка -->
+  <header>
+    <button class="nav-link" id="catalog-toggle" onclick="openCatalog()" aria-expanded="false" aria-controls="catalog-menu">Каталог.exe</button>
+    <div class="central-logo">
+      <img src="logo.png" alt="logo" onerror="this.src='https://via.placeholder.com/65/000000/ffffff?text=KIRA'">
+    </div>
+    <button class="nav-link" onclick="openCart()">Корзина.exe (<span id="cart-count">0</span>)</button>
+    <div class="catalog-menu" id="catalog-menu">
+      <button class="catalog-category" onclick="filterCategory('hoodies')">Худи</button>
+      <button class="catalog-category" onclick="filterCategory('accessories')">Аксессуары</button>
+    </div>
+  </header>
+
+  <!-- Переключатель валюты -->
+  <div class="currency-bar">
+    <div class="currency-switch">
+      <button class="currency-btn active" id="btn-rub" onclick="setCurrency('RUB')">RUB</button>
+      <button class="currency-btn" id="btn-byn" onclick="setCurrency('BYN')">BYN</button>
+    </div>
+  </div>
+
+  <!-- Витрина -->
+  <div class="grid" id="product-grid"></div>
+
+  <!-- Бегущая строка -->
+  <div class="marquee-container">
+    <div class="marquee-text">
+      ХАРДКОРНЫЙ ЭГОИЗМ // МИНСК // 2026 // ХАРДКОРНЫЙ ЭГОИЗМ // МИНСК // 2026 // ХАРДКОРНЫЙ ЭГОИЗМ // МИНСК // 2026 // 
+    </div>
+  </div>
+
+  <div class="footer-info">
+    Kira Kalcheuski — Независимый арт проект созданный в 2023 году в Могилёве Республика Беларусь. Находясь на границе стритвира и высокой моды, я создаю вещи вдохновленные психологией и внутренними переживаниями человека, старым интернетом, постсоветской тоской и самоиронией.<br><br>
+    все права защищены
+  </div>
+
+  <!-- Модальное окно товара -->
+  <div class="modal" id="product-modal">
+    <div class="modal-content">
+      <div class="close-btn" onclick="closeModal('product-modal')">&times;</div>
+      
+      <div class="win-window" style="margin-bottom: 15px;">
+        <div class="win-titlebar">
+          <span class="win-title" id="modal-window-title">viewer.exe</span>
+          <div class="win-controls">
+            <span class="win-dot">-</span>
+            <span class="win-dot">□</span>
+            <span class="win-dot">×</span>
+          </div>
+        </div>
+        <div class="win-body">
+          <div class="gallery" id="modal-gallery"></div>
+        </div>
+      </div>
+
+      <h2 id="modal-title" style="font-size: 1.1rem; margin-bottom: 5px;"></h2>
+      <p id="modal-price" style="font-size: 0.85rem; color: var(--dim-text); margin-bottom: 10px;"></p>
+      <p id="modal-desc" style="font-size: 0.85rem; line-height: 1.4; color: #ccc;"></p>
+
+      <div style="margin-top: 15px;">
+        <label style="font-size: 0.75rem; color: var(--dim-text);">ВЫБЕРИТЕ РАЗМЕР:</label>
+        <div class="sizes" id="modal-sizes"></div>
+        <button type="button" id="size-guide-btn" class="win-footer-btn" style="border:1px solid var(--window-border); margin-top:4px;" onclick="openSizeGuide()">Гид по размеру ↗</button>
+      </div>
+
+      <button class="action-btn" onclick="addToCart()">В корзину</button>
+      <p id="product-delivery-note" style="font-size: 0.7rem; color: var(--dim-text); margin-top: 15px; line-height: 1.3;"></p>
+    </div>
+  </div>
+
+  <!-- Гид по размеру -->
+  <div class="modal return-modal" id="size-guide-modal" onclick="if(event.target===this) closeModal('size-guide-modal')">
+    <div class="modal-content">
+      <button class="close-btn" type="button" aria-label="Закрыть" onclick="closeModal('size-guide-modal')">&times;</button>
+      <h2 style="font-size:1.1rem; margin-bottom:8px;">ГИД ПО РАЗМЕРУ</h2>
+      <p style="font-size:0.75rem; color:var(--dim-text); margin-bottom:14px;">ХУДИ «ГРЯЗЬ+» · ЗАМЕРЫ В СМ</p>
+      <div style="width:100%; margin:0 auto 16px; padding:14px 10px 10px; border:1px solid #292929; background:linear-gradient(145deg,#111 0%,#080808 70%);">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:0 7px 8px;border-bottom:1px solid #292929;margin-bottom:8px;">
+          <span style="font:10px monospace;letter-spacing:2px;color:#aaa;">GARMENT MEASUREMENTS</span>
+          <span style="font:10px monospace;color:#666;">01 / 01</span>
+        </div>
+        <svg viewBox="0 0 360 300" role="img" aria-label="Техническая схема худи: A — высота изделия, B — ширина по нижнему поясу, C — длина рукава" style="display:block;width:100%;height:auto;">
+          <defs>
+            <marker id="measure-arrow" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto-start-reverse"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#e52b32" stroke-width="1"/></marker>
+            <linearGradient id="hoodie-fill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#292929"/><stop offset="1" stop-color="#111"/></linearGradient>
+          </defs>
+          <!-- Hoodie technical flat -->
+          <g stroke="#c9c9c9" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+            <!-- Sleeves -->
+            <path d="M119 77 L91 87 L66 111 L43 211 Q41 221 51 225 L69 231 Q77 233 81 223 L105 157 L111 249 L249 249 L255 157 L279 223 Q283 233 291 231 L309 225 Q319 221 317 211 L294 111 L269 87 L241 77" fill="url(#hoodie-fill)"/>
+            <!-- Body -->
+            <path d="M119 77 Q133 68 146 67 L214 67 Q227 68 241 77 L255 249 L249 264 L111 264 L105 249 Z" fill="url(#hoodie-fill)"/>
+            <!-- Hood -->
+            <path d="M139 76 Q132 48 143 28 Q153 10 180 10 Q207 10 217 28 Q228 48 221 76 L205 91 Q180 102 155 91 Z" fill="#202020"/>
+            <path d="M151 30 Q180 19 209 30 Q203 52 180 72 Q157 52 151 30" fill="none" stroke="#777" stroke-width="1.1"/>
+            <!-- Shoulder / armhole seams -->
+            <path d="M119 77 Q137 96 151 102 M241 77 Q223 96 209 102" fill="none" stroke="#777" stroke-width="1.1"/>
+            <path d="M105 249 L111 264 M255 249 L249 264" fill="none" stroke="#777" stroke-width="1.1"/>
+            <!-- Waistband -->
+            <path d="M111 249 Q180 256 249 249 L249 264 L111 264 Z" fill="#1b1b1b" stroke="#aaa"/>
+            <path d="M180 104 L180 244" fill="none" stroke="#555" stroke-dasharray="2 5" stroke-width=".8"/>
+          </g>
+          <!-- Dimension lines and extension ticks -->
+          <g fill="none" stroke="#e52b32" stroke-width="1.6" stroke-linecap="round">
+            <path d="M91 102 L91 264 M86 102 L99 102 M86 264 L99 264" />
+            <path d="M111 281 L249 281 M111 275 L111 287 M249 275 L249 287" />
+            <path d="M244 83 L300 220 M239 86 L249 80 M295 223 L305 217" />
+          </g>
+          <!-- Letter tags -->
+          <g font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">
+            <rect x="76" y="174" width="25" height="25" rx="2" fill="#e52b32"/><text x="88.5" y="191" fill="#fff">A</text>
+            <rect x="167.5" y="270" width="25" height="25" rx="2" fill="#e52b32"/><text x="180" y="287" fill="#fff">B</text>
+            <rect x="292" y="139" width="25" height="25" rx="2" fill="#e52b32"/><text x="304.5" y="156" fill="#fff">C</text>
+          </g>
+        </svg>
+        <div style="display:flex;justify-content:space-between;gap:8px;padding:8px 7px 0;border-top:1px solid #292929;color:#777;font:9px monospace;letter-spacing:1px;">
+          <span>FRONT VIEW</span><span>ALL MEASUREMENTS IN CM</span>
+        </div>
+      </div>
+      <div style="overflow-x:auto;">
+        <table style="width:100%; border-collapse:collapse; text-align:center; font-size:0.9rem;">
+          <thead><tr><th style="padding:10px; border:1px solid #555;"></th><th style="padding:10px; border:1px solid #555;">M</th><th style="padding:10px; border:1px solid #555;">L</th><th style="padding:10px; border:1px solid #555;">XL</th></tr></thead>
+          <tbody>
+            <tr><th style="padding:10px; border:1px solid #555; color:#f22;">A</th><td style="padding:10px; border:1px solid #555;">63</td><td style="padding:10px; border:1px solid #555;">67</td><td style="padding:10px; border:1px solid #555;">70</td></tr>
+            <tr><th style="padding:10px; border:1px solid #555; color:#f22;">B</th><td style="padding:10px; border:1px solid #555;">68</td><td style="padding:10px; border:1px solid #555;">71</td><td style="padding:10px; border:1px solid #555;">75</td></tr>
+            <tr><th style="padding:10px; border:1px solid #555; color:#f22;">C</th><td style="padding:10px; border:1px solid #555;">77</td><td style="padding:10px; border:1px solid #555;">80</td><td style="padding:10px; border:1px solid #555;">85</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="margin-top:16px; padding:12px; border:1px solid #444; background:#090909; font-size:0.82rem; line-height:1.55;">
+        <div style="display:flex; gap:10px; align-items:flex-start; margin-bottom:8px;"><strong style="color:#f22; min-width:18px;">A</strong><span><strong>Высота изделия</strong> — от верхней точки плеча у основания капюшона до нижнего края худи.</span></div>
+        <div style="display:flex; gap:10px; align-items:flex-start; margin-bottom:8px;"><strong style="color:#f22; min-width:18px;">B</strong><span><strong>Ширина по поясу</strong> — измерение по нижнему краю худи от одного бокового края до другого, в разложенном виде.</span></div>
+        <div style="display:flex; gap:10px; align-items:flex-start;"><strong style="color:#f22; min-width:18px;">C</strong><span><strong>Длина рукава</strong> — от плечевого шва до края манжеты.</span></div>
+      </div>
+      <p style="font-size:0.68rem; color:var(--dim-text); margin-top:10px;">Все значения указаны в сантиметрах. Замеры изделия в разложенном виде.</p>
+    </div>
+  </div>
+
+  <!-- Полноэкранный просмотр фото товара -->
+  <div class="image-zoom" id="image-zoom" onclick="closeImageZoom()">
+    <button class="image-zoom-close" type="button" aria-label="Закрыть" onclick="event.stopPropagation(); closeImageZoom();">&times;</button>
+    <img id="zoomed-product-image" src="" alt="Увеличенное изображение товара" onclick="event.stopPropagation(); this.classList.toggle('zoomed');">
+  </div>
+
+  <!-- Модальное окно корзины -->
+  <div class="modal" id="cart-modal">
+    <div class="modal-content">
+      <div class="close-btn" onclick="closeModal('cart-modal')">&times;</div>
+      <h2 style="font-size: 1.1rem; margin-bottom: 15px;">КОРЗИНА.EXE</h2>
+      
+      <div id="cart-items"></div>
+
+      <form id="order-form" style="margin-top: 15px;">
+        <div class="form-group">
+          <label>ФИО</label>
+          <input type="text" id="fio" required placeholder="Иванов Иван Иванович">
+        </div>
+        <div class="form-group">
+          <label>Номер телефона</label>
+          <input type="tel" id="phone" required placeholder="+7 / +375 ...">
+        </div>
+        <div class="form-group">
+          <label>Страна</label>
+          <input type="text" id="country" required placeholder="Россия / Беларусь">
+        </div>
+        <div class="form-group">
+          <label>Город</label>
+          <input type="text" id="city" required placeholder="Москва / Минск">
+        </div>
+        <div class="form-group" id="delivery-info">
+          <label>Доставка</label>
+          <div id="delivery-description" style="padding:10px; background:#111; border:1px solid var(--window-border); color:#fff; font-size:0.9rem; line-height:1.5;">
+            Беларусь — Европочта: 6 BYN<br>
+            Россия — СДЭК: от 500 RUB (точная стоимость рассчитывается при оформлении заказа)
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Адрес ПВЗ СДЭК(РФ) / Европочты(РБ)</label>
+          <input type="text" id="address" required placeholder="Укажите адрес отделения">
+        </div>
+        <div class="form-group">
+          <label>Username телеграмм</label>
+          <input type="text" id="telegram" required placeholder="@username">
+        </div>
+        <div class="form-group">
+          <label>Комментарий</label>
+          <textarea id="comment" rows="2" placeholder="Ваши пожелания"></textarea>
+        </div>
+
+        <button type="button" class="action-btn" style="margin-top: 20px;" onclick="submitOrder()">Оформить заказ</button>
+      </form>
+
+      <div class="footer-info" style="border-top: 1px solid #222; margin-top: 20px;">
+        <strong>Условия доставки и возврата:</strong><br>
+        • Доставка СДЭК (РФ) / Европочта (РБ).<br>
+        • <span class="return-link" role="button" tabindex="0" onclick="openReturnTerms()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openReturnTerms();}">Условия возврата</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Условия возврата -->
+  <div class="modal return-modal" id="return-modal" onclick="if(event.target===this) closeModal('return-modal')">
+    <div class="modal-content">
+      <button class="close-btn" type="button" aria-label="Закрыть" onclick="closeModal('return-modal')">&times;</button>
+      <h2 style="font-size: 1.1rem; margin-bottom: 8px;">УСЛОВИЯ ВОЗВРАТА</h2>
+      <p class="return-modal-text">Возврат возможен только при наличии заводского брака, несоответствия размера и только при условии целостности заводской упаковки в течение 14 рабочих дней.<br><br>По всем вопросам писать менеджеру, указанному в ТГК.</p>
+    </div>
+  </div>
+
+  <script>
+    // Защищенная инициализация Telegram SDK
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    if (tg) {
+      try {
+        tg.expand();
+      } catch (e) {
+        console.log("Telegram WebApp init error:", e);
+      }
+    }
+
+    let currentCurrency = 'RUB';
+    let currentCategory = 'all';
+    let currentProduct = null;
+    let selectedSize = null;
+    let cart = [];
+
+    const products = [
+      {
+        id: 6,
+        category: "hoodies",
+        filename: "худи «ГРЯЗЬ+»",
+        priceRUB: 3290,
+        priceBYN: 120,
+        desc: "Boxy fit худи.\\nСостав: хлопок, 300 г/м².\\nРучной дистресс, принт на груди и рукаве.",
+        images: ["12.png"],
+        sizes: ["M", "L", "XL"],
+        deliveryNote: "Отправка в течение 3–5 рабочих дней.",
+        preorder: false,
+        sizeGuide: true
+      },
+      {
+        id: 2,
+        category: "accessories",
+        filename: "hat «Розовое»",
+        priceRUB: 1800,
+        priceBYN: 65,
+        desc: "Вязаная шапка с вышивкой.\\nСостав: 70% акрил 30% шерсть",
+        images: ["2.png"],
+        sizes: ["ONE SIZE"]
+      },
+      {
+        id: 3,
+        category: "accessories",
+        filename: "hat «ГРЯЗЬ»",
+        priceRUB: 1800,
+        priceBYN: 65,
+        desc: "Вязаная шапка.\\nСостав: 70% акрил 30% шерсть",
+        images: ["3.png"],
+        sizes: ["ONE SIZE"]
+      },
+      {
+        id: 1,
+        category: "accessories",
+        filename: "hat «ГРЯЗЬ+»",
+        priceRUB: 2000,
+        priceBYN: 73,
+        desc: "Вязаная шапка с вышивкой и дистресс эффектом.\\nСостав: 70% акрил 30% шерсть",
+        images: ["1.png"],
+        sizes: ["ONE SIZE"]
+      },
+      {
+        id: 4,
+        category: "accessories",
+        filename: "hat «KIRA» black",
+        priceRUB: 1800,
+        priceBYN: 65,
+        desc: "Вязаная шапка KIRA в чёрном цвете.\\nСостав: 70% акрил 30% шерсть",
+        images: ["4.png"],
+        sizes: ["ONE SIZE"]
+      },
+      {
+        id: 5,
+        category: "accessories",
+        filename: "hat «KIRA» white",
+        priceRUB: 1800,
+        priceBYN: 65,
+        desc: "Вязаная шапка KIRA в белом цвете.\\nСостав: 70% акрил 30% шерсть",
+        images: ["5.png"],
+        sizes: ["ONE SIZE"]
+      }
+    ];
+
+    function renderProducts() {
+      const grid = document.getElementById('product-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      const visibleProducts = currentCategory === 'all'
+        ? products
+        : products.filter(p => currentCategory === 'hoodies'
+          ? p.category === 'hoodies'
+          : p.category === 'accessories');
+      visibleProducts.forEach(p => {
+        const price = currentCurrency === 'RUB' 
+          ? `${p.priceRUB} RUB` 
+          : `${p.priceBYN} BYN`;
+
+        grid.innerHTML += `
+          <div class="win-window" onclick="openProduct(${p.id})">
+            <div class="win-titlebar">
+              <span class="win-title">${p.filename}</span>
+              <div class="win-controls">
+                <span class="win-dot">-</span>
+                <span class="win-dot">□</span>
+                <span class="win-dot">×</span>
+              </div>
+            </div>
+            <div class="win-body">
+              <img src="${p.images[0]}" alt="${p.filename}" onerror="this.src='https://via.placeholder.com/400x400/151515/ffffff?text=${encodeURIComponent(p.filename)}'">
+            </div>
+            <button class="win-footer-btn">${price}</button>
+          </div>
+        `;
+      });
+    }
+
+    function setCurrency(curr) {
+      currentCurrency = curr;
+      document.getElementById('btn-rub').classList.toggle('active', curr === 'RUB');
+      document.getElementById('btn-byn').classList.toggle('active', curr === 'BYN');
+      renderProducts();
+      updateCartDisplay();
+    }
+
+    function openProduct(id) {
+      currentProduct = products.find(p => p.id === id);
+      selectedSize = null;
+
+      document.getElementById('modal-window-title').innerText = currentProduct.filename;
+      document.getElementById('modal-title').innerText = currentProduct.filename.replace('.png', '');
+      document.getElementById('modal-desc').innerText = currentProduct.desc;
+      
+      const price = currentCurrency === 'RUB'
+        ? `${currentProduct.priceRUB} RUB`
+        : `${currentProduct.priceBYN} BYN`;
+      document.getElementById('modal-price').innerText = currentProduct.preorder ? `PREORDER* ${price}` : price;
+      document.getElementById('product-delivery-note').innerText = currentProduct.deliveryNote || "*Данная вещь находится в статусе предзаказа. Отправка предзаказов в течение 15 дней с момента оформления.";
+      document.getElementById('size-guide-btn').style.display = currentProduct.sizeGuide ? 'block' : 'none';
+
+      const gallery = document.getElementById('modal-gallery');
+      gallery.innerHTML = currentProduct.images.map(img => 
+        `<img src="${img}" alt="${currentProduct.filename}" onclick="openImageZoom(this.src)" onerror="this.src='https://via.placeholder.com/400x400/222/fff?text=Photo'">`
+      ).join('');
+
+      const sizesDiv = document.getElementById('modal-sizes');
+      sizesDiv.innerHTML = currentProduct.sizes.map(size => 
+        `<button class="size-btn" onclick="selectSize(this, '${size}')">${size}</button>`
+      ).join('');
+
+      document.getElementById('product-modal').classList.add('active');
+    }
+
+    function openSizeGuide() {
+      if (currentProduct && currentProduct.sizeGuide) {
+        document.getElementById('size-guide-modal').classList.add('active');
+      }
+    }
+
+    function openImageZoom(src) {
+      const overlay = document.getElementById('image-zoom');
+      const image = document.getElementById('zoomed-product-image');
+      if (!overlay || !image) return;
+      image.src = src;
+      image.classList.remove('zoomed');
+      overlay.classList.add('active');
+    }
+
+    function closeImageZoom() {
+      const overlay = document.getElementById('image-zoom');
+      const image = document.getElementById('zoomed-product-image');
+      if (!overlay || !image) return;
+      overlay.classList.remove('active');
+      image.classList.remove('zoomed');
+      image.src = '';
+    }
+
+    function selectSize(btn, size) {
+      document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      selectedSize = size;
+    }
+
+    function addToCart() {
+      if (!selectedSize) {
+        alert('Выберите размер!');
+        return;
+      }
+      cart.push({ ...currentProduct, size: selectedSize });
+      updateCartCount();
+      closeModal('product-modal');
+    }
+
+    function updateCartCount() {
+      document.getElementById('cart-count').innerText = cart.length;
+    }
+
+    function openCart() {
+      updateCartDisplay();
+      document.getElementById('cart-modal').classList.add('active');
+    }
+
+    function updateCartDisplay() {
+      const container = document.getElementById('cart-items');
+      if (cart.length === 0) {
+        container.innerHTML = '<p style="color: var(--dim-text); font-size: 0.85rem;">Корзина пуста</p>';
+        return;
+      }
+
+      container.innerHTML = cart.map((item, index) => {
+        const price = currentCurrency === 'RUB' 
+          ? `${item.priceRUB} RUB` 
+          : `${item.priceBYN} BYN`;
+        return `
+          <div class="cart-item">
+            <div>
+              <div><strong>${item.filename}</strong></div>
+              <div style="font-size:0.75rem; color:var(--dim-text);">Размер: ${item.size}</div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <span>${price}</span>
+              <button onclick="removeFromCart(${index})" style="background:none; border:none; color:red; cursor:pointer; font-size:1rem;">×</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      updateCartCount();
+      updateCartDisplay();
+    }
+
+    function openReturnTerms() {
+      document.getElementById('return-modal').classList.add('active');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('active');
+    }
+
+    function openCatalog() {
+      const menu = document.getElementById('catalog-menu');
+      const toggle = document.getElementById('catalog-toggle');
+
+      // Если открыта категория, возвращаем полный каталог и оставляем меню открытым.
+      if (currentCategory !== 'all') {
+        currentCategory = 'all';
+        renderProducts();
+        menu.classList.add('active');
+        toggle.setAttribute('aria-expanded', 'true');
+        document.getElementById('product-grid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+
+      // На общей ленте кнопка по-прежнему открывает и закрывает меню категорий.
+      const isOpen = menu.classList.toggle('active');
+      toggle.setAttribute('aria-expanded', String(isOpen));
+    }
+
+    function filterCategory(category) {
+      currentCategory = category;
+      renderProducts();
+      const menu = document.getElementById('catalog-menu');
+      const toggle = document.getElementById('catalog-toggle');
+      menu.classList.remove('active');
+      toggle.setAttribute('aria-expanded', 'false');
+      document.getElementById('product-grid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function submitOrder() {
+      if (cart.length === 0) {
+        alert('Корзина пуста');
+        return;
+      }
+
+      const fio = document.getElementById('fio').value;
+      const phone = document.getElementById('phone').value;
+      const country = document.getElementById('country').value;
+      const city = document.getElementById('city').value;
+      const address = document.getElementById('address').value;
+      const countryValue = country.trim().toLowerCase();
+      const delivery = /^(рб|беларусь)$/.test(countryValue)
+        ? 'Европочта — 6 BYN'
+        : /^(рф|россия|российская федерация)$/.test(countryValue)
+          ? 'СДЭК — от 500 RUB (точная стоимость рассчитывается при оформлении заказа)'
+          : 'Способ и стоимость доставки уточняются по стране и городу';
+      const telegram = document.getElementById('telegram').value;
+      const comment = document.getElementById('comment').value;
+
+      if (!fio || !phone || !country || !city || !address || !telegram) {
+        alert('Заполните обязательные поля формы.');
+        return;
+      }
+
+      const orderData = {
+        customer: { fio, phone, country, city, address, telegram, comment, delivery },
+        currency: currentCurrency,
+        items: cart.map(i => ({ name: i.filename, size: i.size, price: currentCurrency === 'RUB' ? i.priceRUB : i.priceBYN }))
+      };
+
+      if (tg && tg.sendData) {
+        tg.sendData(JSON.stringify(orderData));
+        tg.close();
+      } else {
+        alert('Заказ сформирован! (Для отправки админу откройте через Telegram)');
+        console.log("Order Data:", orderData);
+      }
+    }
+
+    // Обновление подсказки о доставке по выбранной стране
+    function updateDeliveryInfo() {
+      const countryInput = document.getElementById('country');
+      const description = document.getElementById('delivery-description');
+      if (!countryInput || !description) return;
+      const country = countryInput.value.trim().toLowerCase();
+      if (/^(рб|беларусь)$/.test(country)) {
+        description.innerText = 'Европочта — 6 BYN';
+      } else if (/^(рф|россия|российская федерация)$/.test(country)) {
+        description.innerText = 'СДЭК — от 500 RUB (точная стоимость рассчитывается при оформлении заказа)';
+      } else {
+        description.innerHTML = 'Беларусь — Европочта: 6 BYN<br>Россия — СДЭК: от 500 RUB (точная стоимость рассчитывается при оформлении заказа)';
+      }
+    }
+
+    // Запуск первичного рендеринга
+    document.addEventListener("DOMContentLoaded", function() {
+      renderProducts();
+      const countryInput = document.getElementById('country');
+      if (countryInput) countryInput.addEventListener('input', updateDeliveryInfo);
+    });
+  </script>
+</body>
+</html>
