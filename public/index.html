@@ -500,7 +500,7 @@
       background:
         linear-gradient(90deg, rgba(0,0,0,.62), rgba(0,0,0,.18)),
         linear-gradient(0deg, rgba(0,0,0,.56), transparent 55%),
-        url("фон.png") center center / cover no-repeat,
+        url("fon.png") center center / cover no-repeat,
         #555;
     }
     .landing-topline { display:flex; justify-content:space-between; align-items:flex-start; gap:20px; }
@@ -660,6 +660,41 @@
     @media (max-width:760px) {
       .central-logo { width:52px !important; height:52px !important; }
       .landing-logo-only img { width:105px; max-height:80px; }
+    }
+
+
+    /* Final single-row header: catalog | centered logo | cart */
+    body.shop-open header {
+      display:grid !important;
+      grid-template-columns:minmax(0,1fr) 65px minmax(0,1fr) !important;
+      grid-template-rows:auto !important;
+      align-items:center !important;
+      gap:8px !important;
+      padding:8px 12px !important;
+    }
+    body.shop-open header > .nav-link:first-child {
+      grid-column:1 !important; grid-row:1 !important;
+      justify-self:start !important; text-align:left !important;
+      white-space:nowrap !important; min-width:0 !important;
+    }
+    body.shop-open header > .central-logo {
+      grid-column:2 !important; grid-row:1 !important;
+      justify-self:center !important; align-self:center !important;
+      width:52px !important; height:52px !important;
+    }
+    body.shop-open header > .nav-link:last-of-type {
+      grid-column:3 !important; grid-row:1 !important;
+      justify-self:end !important; text-align:right !important;
+      white-space:nowrap !important; min-width:0 !important;
+      font-size:clamp(.55rem,1.8vw,.72rem) !important;
+    }
+    body.shop-open header > .catalog-menu {
+      grid-column:1 / -1 !important;
+      grid-row:2 !important;
+    }
+    @media (min-width:761px) {
+      body.shop-open header { grid-template-columns:minmax(0,1fr) 65px minmax(0,1fr) !important; }
+      body.shop-open header > .central-logo { width:65px !important; height:65px !important; }
     }
 
   </style>
