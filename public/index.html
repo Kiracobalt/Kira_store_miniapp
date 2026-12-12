@@ -45,10 +45,10 @@
 
     /* Шапка */
     header {
-      display: flex;
-      justify-content: space-between;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 65px minmax(0, 1fr);
       align-items: center;
-      padding: 10px 15px;
+      padding: 8px 12px;
       border-bottom: 2px solid var(--window-border);
       background: #0a0a0a;
       position: sticky;
@@ -60,10 +60,23 @@
       background: none;
       border: none;
       color: var(--text-color);
-      font-size: 0.85rem;
+      font-size: 0.68rem;
+      line-height: 1.2;
       cursor: pointer;
       text-transform: uppercase;
-      letter-spacing: 1px;
+      letter-spacing: 0.45px;
+      white-space: nowrap;
+      padding: 6px 0;
+    }
+
+    header .nav-link:first-child {
+      justify-self: start;
+      text-align: left;
+    }
+
+    header .nav-link:last-child {
+      justify-self: end;
+      text-align: right;
     }
 
     .nav-link:hover {
