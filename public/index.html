@@ -369,6 +369,14 @@
       font-weight: bold;
     }
 
+    .size-btn:disabled {
+      opacity: 0.38;
+      color: #888;
+      border-style: dashed;
+      text-decoration: line-through;
+      cursor: not-allowed;
+    }
+
     .action-btn {
       width: 100%;
       padding: 12px;
@@ -713,6 +721,7 @@
         desc: "Boxy fit худи.\\nСостав: хлопок, 300 г/м².\\nРучной дистресс, принт на груди и рукаве.",
         images: ["12.png"],
         sizes: ["M", "L", "XL"],
+        outOfStockSizes: ["L", "XL"],
         deliveryNote: "Отправка в течение 3–5 рабочих дней.",
         preorder: false,
         sizeGuide: true
@@ -831,9 +840,12 @@
       ).join('');
 
       const sizesDiv = document.getElementById('modal-sizes');
-      sizesDiv.innerHTML = currentProduct.sizes.map(size => 
-        `<button class="size-btn" onclick="selectSize(this, '${size}')">${size}</button>`
-      ).join('');
+      sizesDiv.innerHTML = currentProduct.sizes.map(size => {
+        const outOfStock = (currentProduct.outOfStockSizes || []).includes(size);
+        return outOfStock
+          ? `<button class="size-btn" type="button" disabled aria-label="Размер ${size}: нет в наличии">${size} — НЕТ В НАЛИЧИИ</button>`
+          : `<button class="size-btn" type="button" onclick="selectSize(this, '${size}')">${size}</button>`;
+      }).join('');
 
       document.getElementById('product-modal').classList.add('active');
     }
@@ -863,6 +875,7 @@
     }
 
     function selectSize(btn, size) {
+      if (currentProduct && (currentProduct.outOfStockSizes || []).includes(size)) return;
       document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('selected'));
       btn.classList.add('selected');
       selectedSize = size;
