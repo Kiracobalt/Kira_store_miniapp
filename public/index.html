@@ -754,7 +754,8 @@
         priceBYN: 73,
         desc: "Вязаная шапка с вышивкой и дистресс эффектом.\\nСостав: 70% акрил 30% шерсть",
         images: ["1.png"],
-        sizes: ["ONE SIZE"]
+        sizes: ["ONE SIZE"],
+        soldOut: true
       },
       {
         id: 4,
@@ -764,7 +765,8 @@
         priceBYN: 65,
         desc: "Вязаная шапка KIRA в чёрном цвете.\\nСостав: 70% акрил 30% шерсть",
         images: ["4.png"],
-        sizes: ["ONE SIZE"]
+        sizes: ["ONE SIZE"],
+        soldOut: true
       },
       {
         id: 5,
@@ -774,7 +776,8 @@
         priceBYN: 65,
         desc: "Вязаная шапка KIRA в белом цвете.\\nСостав: 70% акрил 30% шерсть",
         images: ["5.png"],
-        sizes: ["ONE SIZE"]
+        sizes: ["ONE SIZE"],
+        soldOut: true
       }
     ];
 
@@ -805,7 +808,7 @@
             <div class="win-body">
               <img src="${p.images[0]}" alt="${p.filename}" onerror="this.src='https://via.placeholder.com/400x400/151515/ffffff?text=${encodeURIComponent(p.filename)}'">
             </div>
-            <button class="win-footer-btn">${price}</button>
+            <button class="win-footer-btn">${p.soldOut ? "SOLD OUT" : price}</button>
           </div>
         `;
       });
@@ -847,6 +850,11 @@
           : `<button class="size-btn" type="button" onclick="selectSize(this, '${size}')">${size}</button>`;
       }).join('');
 
+      const actionButton = document.querySelector('#product-modal .action-btn');
+      actionButton.disabled = !!currentProduct.soldOut;
+      actionButton.textContent = currentProduct.soldOut ? 'SOLD OUT' : 'В корзину';
+      actionButton.style.opacity = currentProduct.soldOut ? '0.45' : '1';
+      actionButton.style.cursor = currentProduct.soldOut ? 'not-allowed' : 'pointer';
       document.getElementById('product-modal').classList.add('active');
     }
 
@@ -882,6 +890,7 @@
     }
 
     function addToCart() {
+      if (!currentProduct || currentProduct.soldOut) return;
       if (!selectedSize) {
         alert('Выберите размер!');
         return;
