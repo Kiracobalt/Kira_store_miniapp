@@ -724,6 +724,7 @@
     </div>
     <button class="nav-link" onclick="openCart()">Корзина (<span id="cart-count">0</span>)</button>
     <div class="catalog-menu" id="catalog-menu">
+      <button class="catalog-category" onclick="filterCategory('clothing')">Одежда</button>
       <button class="catalog-category" onclick="filterCategory('hoodies')">Худи</button>
       <button class="catalog-category" onclick="filterCategory('accessories')">Аксессуары</button>
     </div>
@@ -1014,6 +1015,125 @@
         sizes: ["ONE SIZE"],
         deliveryNote: "Отправка в течение 3–5 рабочих дней.",
         soldOut: true
+      },
+      {
+        "id": 7,
+        "category": "clothing",
+        "filename": "euronymous",
+        "priceRUB": 3190,
+        "priceBYN": 117,
+        "desc": "100% хлопок.\nРучной дистресс.",
+        "images": [
+          "euronymous.png"
+        ],
+        "sizes": [
+          "M",
+          "L",
+          "XL"
+        ],
+        "deliveryNote": "Отправка в течение 3–5 рабочих дней."
+      },
+      {
+        "id": 8,
+        "category": "clothing",
+        "filename": "kitty",
+        "priceRUB": 3190,
+        "priceBYN": 117,
+        "desc": "100% хлопок.\nРучной дистресс.",
+        "images": [
+          "kitty.png"
+        ],
+        "sizes": [
+          "M",
+          "L",
+          "XL"
+        ],
+        "deliveryNote": "Отправка в течение 3–5 рабочих дней."
+      },
+      {
+        "id": 9,
+        "category": "clothing",
+        "filename": "ВСЁ ЕЩЁ",
+        "priceRUB": 3190,
+        "priceBYN": 117,
+        "desc": "100% хлопок.\nРучной дистресс.",
+        "images": [
+          "ВСЁ ЕЩЁ.png"
+        ],
+        "sizes": [
+          "M",
+          "L",
+          "XL"
+        ],
+        "deliveryNote": "Отправка в течение 3–5 рабочих дней."
+      },
+      {
+        "id": 10,
+        "category": "clothing",
+        "filename": "ОТМЕНА",
+        "priceRUB": 3190,
+        "priceBYN": 117,
+        "desc": "100% хлопок.\nРучной дистресс.",
+        "images": [
+          "ОТМЕНА.png"
+        ],
+        "sizes": [
+          "M",
+          "L",
+          "XL"
+        ],
+        "deliveryNote": "Отправка в течение 3–5 рабочих дней."
+      },
+      {
+        "id": 11,
+        "category": "clothing",
+        "filename": "ЧСВ",
+        "priceRUB": 3190,
+        "priceBYN": 117,
+        "desc": "100% хлопок.\nРучной дистресс.",
+        "images": [
+          "ЧСВ.png"
+        ],
+        "sizes": [
+          "M",
+          "L",
+          "XL"
+        ],
+        "deliveryNote": "Отправка в течение 3–5 рабочих дней."
+      },
+      {
+        "id": 12,
+        "category": "clothing",
+        "filename": "сделай",
+        "priceRUB": 3990,
+        "priceBYN": 146,
+        "desc": "100% хлопок.\nРучной дистресс.",
+        "images": [
+          "сделай.png"
+        ],
+        "sizes": [
+          "M",
+          "L",
+          "XL"
+        ],
+        "deliveryNote": "Отправка в течение 3–5 рабочих дней."
+      },
+      {
+        "id": 13,
+        "category": "hoodies",
+        "filename": "милосердие",
+        "priceRUB": 8990,
+        "priceBYN": 329,
+        "desc": "Тяжёлый 100% хлопок, 400 г/м².\nРучное окрашивание, ручной дистресс.\nОбработка по методике «МХО» — уникальной методике, разработанной в Kira Kalcheuski.",
+        "images": [
+          "милосердие.png"
+        ],
+        "sizes": [
+          "M",
+          "L",
+          "XL"
+        ],
+        "deliveryNote": "Отправка в течение 3–5 рабочих дней."
       }
     ];
 
@@ -1023,9 +1143,7 @@
       grid.innerHTML = '';
       const visibleProducts = currentCategory === 'all'
         ? products
-        : products.filter(p => currentCategory === 'hoodies'
-          ? p.category === 'hoodies'
-          : p.category === 'accessories');
+        : products.filter(p => p.category === currentCategory);
       visibleProducts.forEach(p => {
         const price = currentCurrency === 'RUB' 
           ? `${p.priceRUB} RUB` 
