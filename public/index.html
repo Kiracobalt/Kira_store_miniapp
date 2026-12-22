@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KIRA KALCHEUSKI // EXECUTABLE</title>
+  <title>KIRA KALCHEUSKI</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
@@ -481,17 +481,225 @@
       color: var(--dim-text);
       line-height: 1.5;
     }
+  
+    /* KIRA — light storefront refresh */
+    :root {
+      --bg-color: #f1f1ef;
+      --card-bg: #ffffff;
+      --window-border: #d8d8d5;
+      --text-color: #171717;
+      --dim-text: #777773;
+      --accent: #171717;
+    }
+
+    html { background: #f1f1ef; scroll-behavior: smooth; }
+    body {
+      background: #f1f1ef !important;
+      background-image: none !important;
+      color: #171717 !important;
+      font-family: Arial, Helvetica, sans-serif;
+      padding-bottom: 32px;
+    }
+    button, input, textarea { font-family: Arial, Helvetica, sans-serif; }
+    header {
+      grid-template-columns: 1fr 54px 1fr;
+      min-height: 66px;
+      padding: 7px 18px;
+      background: rgba(241,241,239,.96);
+      border-bottom: 1px solid #d8d8d5;
+      backdrop-filter: blur(12px);
+    }
+    .nav-link {
+      color: #171717;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .04em;
+    }
+    .nav-link:hover { opacity: .55; text-decoration: none; }
+    .central-logo { width: 43px; height: 43px; border-radius: 0; }
+    .central-logo img { object-fit: contain; }
+    .catalog-menu {
+      padding: 12px 18px 16px;
+      background: #f1f1ef;
+      border-bottom: 1px solid #d8d8d5;
+      gap: 8px;
+    }
+    .catalog-category {
+      background: #fff;
+      color: #171717;
+      border: 1px solid #d8d8d5;
+      padding: 15px 13px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .04em;
+    }
+    .catalog-category:hover { background: #e8e8e5; }
+    .currency-bar { padding: 15px 18px 2px; }
+    .currency-switch { border: 0; background: transparent; gap: 2px; }
+    .currency-btn {
+      padding: 7px 10px;
+      color: #898985;
+      background: transparent;
+      font-size: 10px;
+      font-weight: 600;
+    }
+    .currency-btn.active { color: #171717; background: transparent; text-decoration: underline; text-underline-offset: 4px; }
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px 14px;
+      padding: 14px 18px 24px;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+    .win-window {
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      overflow: visible;
+      margin: 0;
+      cursor: pointer;
+    }
+    .win-titlebar { display: none !important; }
+    .win-body img {
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      background: #e7e7e4;
+    }
+    .win-footer-btn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0 0;
+      background: transparent;
+      border: 0;
+      color: #171717;
+      font-size: 11px;
+      font-weight: 600;
+      text-align: left;
+      letter-spacing: .015em;
+    }
+    .win-footer-btn:hover { background: transparent; opacity: .55; }
+    .modal { background: rgba(20,20,20,.42); backdrop-filter: blur(3px); }
+    .modal-content {
+      background: #f5f5f2;
+      color: #171717;
+      border: 0;
+      border-top: 1px solid #d8d8d5;
+      padding: 24px 20px 32px;
+      max-height: 94vh;
+    }
+    .close-btn {
+      background: transparent;
+      border: 1px solid #d1d1cd;
+      color: #171717;
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      top: 16px;
+      right: 16px;
+      font-size: 19px;
+    }
+    #product-modal .win-window { background: transparent; border: 0; margin: 0 0 20px; }
+    .gallery { margin-bottom: 0; padding: 0; }
+    .gallery img {
+      width: min(100%, 560px);
+      border: 0;
+      background: #e8e8e5;
+      aspect-ratio: 4 / 5;
+      object-fit: contain;
+    }
+    #modal-title { font-size: 1.35rem !important; font-weight: 600; letter-spacing: -.035em; }
+    #modal-price { color: #171717 !important; font-size: .95rem !important; }
+    #modal-desc { color: #666 !important; line-height: 1.55 !important; }
+    .sizes { gap: 7px; flex-wrap: wrap; }
+    .size-btn {
+      min-width: 48px;
+      padding: 11px 13px;
+      background: transparent;
+      color: #171717;
+      border: 1px solid #cfcfca;
+      font-size: 11px;
+    }
+    .size-btn.selected { background: #171717; color: #fff; border-color: #171717; }
+    .size-btn:disabled { color: #999; border-color: #ddd; }
+    .action-btn {
+      background: #171717;
+      color: #fff;
+      border: 1px solid #171717;
+      padding: 15px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .07em;
+      margin-top: 14px;
+    }
+    .action-btn:hover { background: #3a3a3a; }
+    .action-btn:disabled { background: #aaa; border-color: #aaa; }
+    .cart-item { border-bottom: 1px solid #deded9; padding: 15px 0; color: #171717; }
+    .return-link { color: #171717; }
+    .return-modal .modal-content { border: 1px solid #d8d8d5; }
+    .return-modal-text { color: #555 !important; }
+    .form-group label { color: #777 !important; font-size: 10px; letter-spacing: .04em; }
+    .form-group input, .form-group textarea {
+      background: #fff;
+      border: 1px solid #d8d8d5;
+      color: #171717;
+      border-radius: 0;
+      padding: 13px;
+    }
+    .form-group input:focus, .form-group textarea:focus { border-color: #171717; }
+    #delivery-description {
+      background: #fff !important;
+      border: 1px solid #d8d8d5 !important;
+      color: #171717 !important;
+    }
+    .marquee-container {
+      border-top: 1px solid #d8d8d5;
+      border-bottom: 1px solid #d8d8d5;
+      background: transparent;
+      color: #777773;
+      font-size: 10px;
+      letter-spacing: .12em;
+      margin-top: 20px;
+      padding: 11px 0;
+    }
+    .footer-info { color: #777773; font-size: 11px; line-height: 1.65; }
+    #cart-modal h2 { color: #171717; }
+    #size-guide-modal .modal-content > div[style*="linear-gradient"] {
+      background: #fff !important;
+      border-color: #d8d8d5 !important;
+    }
+    #size-guide-modal table th, #size-guide-modal table td { border-color: #d8d8d5 !important; }
+    #size-guide-modal table th { color: #171717 !important; }
+    #size-guide-modal table tbody th { color: #777 !important; }
+    #size-guide-modal p, #size-guide-modal span { color: #777 !important; }
+    #image-zoom { background: rgba(245,245,242,.98); }
+    .image-zoom-close { background: #fff; color: #171717; border-color: #d8d8d5; border-radius: 50%; }
+    @media (min-width: 700px) {
+      header { padding-left: 34px; padding-right: 34px; }
+      .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 18px; padding: 22px 34px 40px; }
+      .modal { align-items: center; padding: 24px; }
+      .modal-content { width: min(760px, 100%); max-height: 92vh; border: 1px solid #d8d8d5; }
+      #product-modal .modal-content { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(260px, .9fr); column-gap: 28px; align-items: start; }
+      #product-modal .win-window { grid-row: 1 / span 7; }
+      #product-modal .gallery img { width: 100%; }
+    }
+    @media (max-width: 380px) {
+      .grid { padding-left: 12px; padding-right: 12px; gap: 22px 10px; }
+      header { padding-left: 12px; padding-right: 12px; }
+    }
+
   </style>
 </head>
 <body>
 
   <!-- Шапка -->
   <header>
-    <button class="nav-link" id="catalog-toggle" onclick="openCatalog()" aria-expanded="false" aria-controls="catalog-menu">Каталог.exe</button>
+    <button class="nav-link" id="catalog-toggle" onclick="openCatalog()" aria-expanded="false" aria-controls="catalog-menu">Каталог</button>
     <div class="central-logo">
       <img src="logo.png" alt="logo" onerror="this.src='https://via.placeholder.com/65/000000/ffffff?text=KIRA'">
     </div>
-    <button class="nav-link" onclick="openCart()">Корзина.exe (<span id="cart-count">0</span>)</button>
+    <button class="nav-link" onclick="openCart()">Корзина (<span id="cart-count">0</span>)</button>
     <div class="catalog-menu" id="catalog-menu">
       <button class="catalog-category" onclick="filterCategory('hoodies')">Худи</button>
       <button class="catalog-category" onclick="filterCategory('accessories')">Аксессуары</button>
@@ -633,7 +841,7 @@
   <div class="modal" id="cart-modal">
     <div class="modal-content">
       <div class="close-btn" onclick="closeModal('cart-modal')">&times;</div>
-      <h2 style="font-size: 1.1rem; margin-bottom: 15px;">КОРЗИНА.EXE</h2>
+      <h2 style="font-size: 1.1rem; margin-bottom: 15px;">КОРЗИНА</h2>
       
       <div id="cart-items"></div>
 
