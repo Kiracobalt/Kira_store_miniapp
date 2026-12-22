@@ -600,6 +600,7 @@
       letter-spacing: .015em;
     }
     .win-footer-btn:hover { background: transparent; opacity: .55; }
+    .product-limited-note { padding-top: 9px; color: #777773; font-size: 9px; line-height: 1.3; letter-spacing: .045em; text-transform: uppercase; }
     .modal { background: rgba(20,20,20,.42); backdrop-filter: blur(3px); }
     .modal-content {
       background: #f5f5f2;
@@ -1050,6 +1051,7 @@
               "id": 13,
               "category": "hoodies",
               "filename": "милосердие",
+              "limitedNote": "Ограниченный тираж — 3 экземпляра.",
               "priceRUB": 8990,
               "priceBYN": 329,
               "desc": "Тяжёлый 100% хлопок, 400 г/м².\nРучное окрашивание, ручной дистресс.\nОбработка по методике «МХО» — уникальной методике, разработанной в Kira Kalcheuski.",
@@ -1162,6 +1164,7 @@
             <div class="win-body">
               <img src="${p.images[0]}" alt="${p.filename}" onerror="this.src='https://via.placeholder.com/400x400/151515/ffffff?text=${encodeURIComponent(p.filename)}'">
             </div>
+            ${p.limitedNote ? `<div class="product-limited-note">${p.limitedNote}</div>` : ""}
             <button class="win-footer-btn">${p.soldOut ? "SOLD OUT" : price}</button>
           </div>
         `;
@@ -1188,7 +1191,7 @@
         ? `${currentProduct.priceRUB} RUB`
         : `${currentProduct.priceBYN} BYN`;
       document.getElementById('modal-price').innerText = currentProduct.preorder ? `PREORDER* ${price}` : price;
-      document.getElementById('product-delivery-note').innerText = currentProduct.deliveryNote || "*Данная вещь находится в статусе предзаказа. Отправка предзаказов в течение 15 дней с момента оформления.";
+      document.getElementById('product-delivery-note').innerText = [currentProduct.limitedNote, currentProduct.deliveryNote || "*Данная вещь находится в статусе предзаказа. Отправка предзаказов в течение 15 дней с момента оформления."].filter(Boolean).join('\\n');
       document.getElementById('size-guide-btn').style.display = currentProduct.sizeGuide ? 'block' : 'none';
 
       const gallery = document.getElementById('modal-gallery');
