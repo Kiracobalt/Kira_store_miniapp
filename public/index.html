@@ -688,6 +688,29 @@
       padding: 11px 0;
     }
     .footer-info { color: #777773; font-size: 11px; line-height: 1.65; }
+    .shipping-promo-bar {
+      width: 100%;
+      padding: 10px 12px;
+      background: #171717;
+      color: #fff;
+      text-align: center;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .12em;
+    }
+    .promo-code-row { display: flex; gap: 8px; }
+    .promo-code-row input { flex: 1; min-width: 0; text-transform: uppercase; }
+    .promo-code-row button {
+      flex: 0 0 auto; padding: 0 13px; border: 1px solid #171717;
+      background: #171717; color: #fff; font-size: 10px; font-weight: 600;
+      letter-spacing: .04em; cursor: pointer;
+    }
+    .promo-message { margin-top: 7px; color: #777773; font-size: 11px; line-height: 1.45; }
+    .promo-message.success { color: #26733b; }
+    .promo-message.error { color: #a33b32; }
+    .cart-summary { margin-top: 14px; padding-top: 12px; border-top: 1px solid #d8d8d5; font-size: 12px; }
+    .cart-summary-row { display: flex; justify-content: space-between; gap: 12px; margin: 6px 0; }
+    .cart-summary-total { margin-top: 10px; padding-top: 10px; border-top: 1px solid #d8d8d5; font-size: 15px; font-weight: 700; }
     #cart-modal h2 { color: #171717; }
     #size-guide-modal .modal-content > div[style*="linear-gradient"] {
       background: #fff !important;
@@ -733,6 +756,8 @@
       <button class="catalog-category" onclick="filterCategory('accessories')">Аксессуары</button>
     </div>
   </header>
+
+  <div class="shipping-promo-bar">БЕСПЛАТНАЯ ДОСТАВКА ОТ 6 990 RUB</div>
 
   <!-- Переключатель валюты -->
   <div class="currency-bar">
@@ -873,6 +898,16 @@
       
       <div id="cart-items"></div>
 
+      <div class="form-group promo-code-group">
+        <label for="promo-code">Промокод</label>
+        <div class="promo-code-row">
+          <input type="text" id="promo-code" placeholder="Введите KIRA2027" autocomplete="off" maxlength="24">
+          <button type="button" onclick="applyPromoCode()">ПРИМЕНИТЬ</button>
+        </div>
+        <div id="promo-message" class="promo-message" aria-live="polite">KIRA2027 — скидка 15% на весь ассортимент, включая предзаказы.</div>
+      </div>
+      <div id="cart-summary" class="cart-summary"></div>
+
       <form id="order-form" style="margin-top: 15px;">
         <div class="form-group">
           <label>ФИО</label>
@@ -946,6 +981,7 @@
     let currentProduct = null;
     let selectedSize = null;
     let cart = [];
+    let appliedPromoCode = '';
 
     const products = [
       {
@@ -1299,6 +1335,43 @@
           </div>
         `;
       }).join('');
+      updateCartSummary();
+    }
+
+    function getCartTotals() {
+      const subtotal = cart.reduce((sum, item) => sum + (Number(currentCurrency === 'RUB' ? item.priceRUB : item.priceBYN) || 0), 0);
+      const discount = appliedPromoCode === 'KIRA2027' ? Math.round(subtotal * 0.15) : 0;
+      return { subtotal, discount, total: subtotal - discount };
+    }
+
+    function updateCartSummary() {
+      const summary = document.getElementById('cart-summary');
+      if (!summary) return;
+      if (!cart.length) { summary.innerHTML = ''; return; }
+      const totals = getCartTotals();
+      const currency = currentCurrency;
+      summary.innerHTML = `
+        <div class="cart-summary-row"><span>Сумма заказа</span><span>${totals.subtotal.toLocaleString('ru-RU')} ${currency}</span></div>
+        ${totals.discount ? `<div class="cart-summary-row" style="color:#26733b"><span>Скидка KIRA2027 (15%)</span><span>−${totals.discount.toLocaleString('ru-RU')} ${currency}</span></div>` : ''}
+        <div class="cart-summary-row cart-summary-total"><span>К оплате за товары</span><span>${totals.total.toLocaleString('ru-RU')} ${currency}</span></div>
+        <div class="promo-message">Бесплатная доставка от 6 990 RUB. Стоимость доставки уточняется отдельно.</div>
+      `;
+    }
+
+    function applyPromoCode() {
+      const input = document.getElementById('promo-code');
+      const message = document.getElementById('promo-message');
+      const code = (input.value || '').trim().toUpperCase();
+      if (code === 'KIRA2027') {
+        appliedPromoCode = code;
+        message.textContent = 'Промокод применён: скидка 15% на весь ассортимент, включая предзаказы.';
+        message.className = 'promo-message success';
+      } else {
+        appliedPromoCode = '';
+        message.textContent = code ? 'Такой промокод не найден.' : 'Введите промокод.';
+        message.className = 'promo-message error';
+      }
+      updateCartSummary();
     }
 
     function removeFromCart(index) {
@@ -1369,10 +1442,15 @@
         return;
       }
 
+      const totals = getCartTotals();
       const orderData = {
         customer: { fio, phone, country, city, address, telegram, comment, delivery },
         currency: currentCurrency,
-        items: cart.map(i => ({ name: i.filename, size: i.size, price: currentCurrency === 'RUB' ? i.priceRUB : i.priceBYN }))
+        promoCode: appliedPromoCode || null,
+        subtotal: totals.subtotal,
+        discount: totals.discount,
+        total: totals.total,
+        items: cart.map(i => ({ name: i.filename, size: i.size, price: currentCurrency === 'RUB' ? i.priceRUB : i.priceBYN, preorder: !!i.preorder }))
       };
 
       if (tg && tg.sendData) {
@@ -1404,6 +1482,8 @@
       renderProducts();
       const countryInput = document.getElementById('country');
       if (countryInput) countryInput.addEventListener('input', updateDeliveryInfo);
+      const promoInput = document.getElementById('promo-code');
+      if (promoInput) promoInput.addEventListener('keydown', event => { if (event.key === 'Enter') { event.preventDefault(); applyPromoCode(); } });
     });
   </script>
 </body>
