@@ -690,13 +690,21 @@
     .footer-info { color: #777773; font-size: 11px; line-height: 1.65; }
     .shipping-promo-bar {
       width: 100%;
-      padding: 10px 12px;
-      background: #171717;
-      color: #fff;
-      text-align: center;
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 11px 0;
+      border-top: 1px solid #d8d8d5;
+      border-bottom: 1px solid #d8d8d5;
+      background: transparent;
+      color: #777773;
       font-size: 10px;
-      font-weight: 600;
+      font-weight: 500;
       letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .shipping-promo-text {
+      display: inline-block;
+      animation: marquee 25s linear infinite;
     }
     .promo-code-row { display: flex; gap: 8px; }
     .promo-code-row input { flex: 1; min-width: 0; text-transform: uppercase; }
@@ -756,8 +764,10 @@
     .nav-link { color: #777 !important; }
     .central-logo img { opacity: .72; }
     .shipping-promo-bar {
-      background: #858585 !important;
-      color: #fff !important;
+      background: transparent !important;
+      color: #777773 !important;
+      border-top-color: #d8d8d5 !important;
+      border-bottom-color: #d8d8d5 !important;
     }
     .action-btn {
       background: #858585 !important;
@@ -801,7 +811,11 @@
     </div>
   </header>
 
-  <div class="shipping-promo-bar">БЕСПЛАТНАЯ ДОСТАВКА ОТ 6 990 RUB</div>
+  <div class="shipping-promo-bar">
+    <div class="shipping-promo-text">
+      БЕСПЛАТНАЯ ДОСТАВКА ОТ 6 990 RUB // БЕСПЛАТНАЯ ДОСТАВКА ОТ 6 990 RUB // БЕСПЛАТНАЯ ДОСТАВКА ОТ 6 990 RUB //
+    </div>
+  </div>
 
   <!-- Переключатель валюты -->
   <div class="currency-bar">
